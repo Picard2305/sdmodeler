@@ -2,11 +2,21 @@
 
 Scientific modeling and identification of software dynamical systems.
 
-## Installation (development branch)
+## Installation
+
+Install the published package from [PyPI](https://pypi.org/project/sdmodeler/):
 
 ```sh
-python -m pip install "git+https://github.com/Picard2305/sdmodeler.git@packaging/installable-library"
+python -m pip install sdmodeler
 ```
+
+For reproducible experiments with the initial release, pin the version:
+
+```sh
+python -m pip install sdmodeler==0.1.0
+```
+
+Requires Python 3.13 or newer. The initial release was smoke-tested on Windows with Python 3.14; Python 3.13 is declared but has not been verified in the release smoke tests.
 
 ## Public Python API
 
@@ -82,9 +92,18 @@ python -m sdmodeler --help
 python -m pip check
 ```
 
-Development status: packaging and initial imports have been verified on
-Windows. Full scientific regression verification of the public API revision
-is pending.
+Development status: **alpha**. The maintainer verified installation from TestPyPI
+and production PyPI and passed the public API smoke test on Windows with Python 3.14.
+Full scientific regression verification remains deferred; passing a smoke test
+is not evidence of general numerical validity or production readiness.
+
+## Citation and reproducibility
+
+See [CITATION.cff](CITATION.cff) for citation metadata and the
+[CHANGELOG.md](CHANGELOG.md) for release history. Cite the package version and
+record the source commit and dependency versions used in each experiment.
+The PyPI 0.1.0 distributions were built from source commit
+[`e34ccf0`](https://github.com/Picard2305/sdmodeler/commit/e34ccf0d214648fe479f82b869c60869a9e987e4).
 
 ## License
 
