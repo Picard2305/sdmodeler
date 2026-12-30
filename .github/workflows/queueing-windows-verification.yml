@@ -1,0 +1,61 @@
+name: Queueing Windows verification
+
+on:
+  push:
+    branches:
+      - verification/queueing-windows
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Build wheel
+        shell: pwsh
+        run: |
+          python --version
+          python -m pip install build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m build --wheel
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $wheels = @(Get-ChildItem -Path dist -Filter '*.whl')
+          if ($wheels.Count -ne 1) { throw "Expected exactly one wheel" }
+          Get-FileHash -Algorithm SHA256 $wheels[0].FullName
+      - name: Install in isolated environment and check dependencies
+        shell: pwsh
+        run: |
+          $venv = Join-Path $env:RUNNER_TEMP 'queueing-wheel'
+          python -m venv $venv
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $installedPython = Join-Path $venv 'Scripts\python.exe'
+          $wheel = @(Get-ChildItem -Path dist -Filter '*.whl')[0]
+          & $installedPython -m pip install $wheel.FullName pytest
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $installedPython -m pip check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $installedPython -m pip list --format=freeze
+          "SDMODELER_WHEEL_PYTHON=$installedPython" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Run full installed-wheel suite
+        shell: pwsh
+        run: |
+          & $env:SDMODELER_WHEEL_PYTHON -m pytest -q -rs --junitxml=queueing-windows-results.xml
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          [xml]$results = Get-Content -Raw queueing-windows-results.xml
+          $suites = @($results.testsuites.testsuite)
+          $skipped = ($suites | ForEach-Object { [int]$_.skipped } | Measure-Object -Sum).Sum
+          $tests = ($suites | ForEach-Object { [int]$_.tests } | Measure-Object -Sum).Sum
+          if ($skipped -ne 0 -or $tests -lt 73) { throw "Incomplete suite: tests=$tests skipped=$skipped" }
+          Write-Host "Verified $tests tests; no skips."
