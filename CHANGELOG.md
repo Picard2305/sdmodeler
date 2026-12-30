@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.0.dev0] — Unreleased development increment
+
+- Add deterministic reflected fluid waiting-depth forecasting, service-capacity
+  provenance, training-only normalization and fixed-grid validation.
+- Add independent fluid conservation diagnostics and synthetic acceptance tests.
+- Historical reproduction and confirmatory scientific evaluation are not included;
+  no new published release or production-readiness claim.
+
 ## [0.1.0] - 2026-12-30
 
 ### Added
