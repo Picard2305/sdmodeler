@@ -109,3 +109,57 @@ The PyPI 0.1.0 distributions were built from source commit
 
 Licensed under the [Apache License, Version 2.0](LICENSE).
 Third-party dependencies remain subject to their respective licenses.
+
+## Queueing-aware fluid forecasting (0.2.0 development branch)
+
+The additive `sdmodeler.queueing` API models a **deterministic fluid approximation
+to waiting queue depth**, in job-equivalents, for a single work-conserving station
+with constant capacity and unlimited buffer. It is not an exact FIFO simulator:
+waiting jobs leave the physical queue on service start, not completion. It does
+not predict individual job waiting times or unknown future demand.
+
+```python
+from sdmodeler.queueing import ArrivalKind, configured_capacity, simulate_reflected_queue
+
+capacity = configured_capacity(18.0)  # jobs/s
+result = simulate_reflected_queue(
+    time=[0, 1, 3, 3.5, 5],  # seconds
+    arrival_rates=[10, 25, 0, 18],  # jobs/s; one rate per half-open interval
+    service_capacity=capacity,
+    initial_queue=0,
+    arrival_kind=ArrivalKind.ADMITTED_SCHEDULE,
+    schedule_id="synthetic-irregular-001",
+)
+assert result.queue_depth.tolist() == [0, 0, 14, 5, 5]
+```
+
+Arrival rates are nonnegative known input, not a forecast of demand. Offered
+requests, accepted/enqueued jobs, service starts and completions are distinct
+events. Use CONFIGURED_PROXY for a configured load schedule that is not observed
+admission; use RETROSPECTIVE_ADMITTED for retrospectively observed admitted
+rates. The output includes immutable time, depth and interval flow arrays and
+capacity provenance. A configured rate is not a measured service capacity.
+
+- `reflected_queue_step` computes the reflected endpoint and gross flow amounts.
+- `estimate_service_capacity` uses the pooled inverse mean of complete positive
+  service durations from explicitly declared training or independent calibration
+  executions. Measured and FIFO-inferred durations remain separately labeled.
+- `fit_training_scale` computes a frozen run-balanced training population SD.
+- `evaluate_queue_trajectory` evaluates a complete fixed uniform grid, excluding
+  initialization from errors; it reports invalid observations, numerical
+  prediction failures, undefined normalization and sampled diagnostics explicitly.
+  It does not recompute scale from held-out observations or clip negative
+  comparator predictions.
+- `audit_fluid_conservation` checks independently supplied fluid removal and
+  unused-capacity records against the interval balance and capacity bounds.
+  This is not empirical verification of discrete lifecycle events.
+
+The public records and enums are exported from `sdmodeler.queueing`. Research
+callers remain responsible for proving run eligibility and identity, clock
+alignment, correct input semantics, disjoint workloads and artifact provenance.
+Scientific validation requires a separately approved held-out experiment;
+synthetic tests and mathematical identities do not establish accuracy on real
+software. Historical evaluation-normalized NRMSE remains in the legacy API.
+
+The development metadata is 0.2.0.dev0. This branch has not been released or
+published and does not change the existing general-model API.

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sdmodeler"
-version = "0.1.0"
+version = "0.2.0.dev0"
 description = "Scientific modeling and identification of software dynamical systems"
 readme = "README.md"
 requires-python = ">=3.13"
@@ -43,7 +43,7 @@ dev = ["pytest", "build", "twine", "matplotlib", "PyYAML", "boto3"]
 sdmodeler = "sdmodeler.cli:main"
 
 [tool.setuptools]
-packages = ["sdmodeler", "sdmodeler.data", "sdmodeler.identification"]
+packages = ["sdmodeler", "sdmodeler.data", "sdmodeler.identification", "sdmodeler.queueing"]
 
 [tool.setuptools.package-dir]
 sdmodeler = "."
