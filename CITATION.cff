@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software in research, please cite the software version and record the source commit."
+type: software
+title: "sdmodeler"
+authors:
+  - family-names: Felkins
+    given-names: Joseph
+version: "0.1.0"
+license: Apache-2.0
+repository-code: "https://github.com/Picard2305/sdmodeler"
+abstract: "A Python workflow for sparse system identification, numerical differentiation, simulation, and validation of software telemetry models."
+keywords:
+  - system identification
+  - dynamical systems
+  - SINDy
+  - software telemetry
+  - scientific computing

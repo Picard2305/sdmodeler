@@ -85,3 +85,8 @@ python -m pip check
 Development status: packaging and initial imports have been verified on
 Windows. Full scientific regression verification of the public API revision
 is pending.
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE).
+Third-party dependencies remain subject to their respective licenses.
