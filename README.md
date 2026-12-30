@@ -10,18 +10,18 @@ Install the published package from [PyPI](https://pypi.org/project/sdmodeler/):
 python -m pip install sdmodeler
 ```
 
-For reproducible experiments with the initial release, pin the version:
+For reproducible experiments with this release, pin the version:
 
 ```sh
-python -m pip install sdmodeler==0.1.0
+python -m pip install sdmodeler==0.2.0
 ```
 
-Requires Python 3.13 or newer. The initial release was smoke-tested on Windows with Python 3.14; Python 3.13 is declared but has not been verified in the release smoke tests.
+Requires Python 3.13 or newer. The queueing development implementation passed the full installed-wheel suite on Linux and Windows with Python 3.13 and 3.14. See the release workflow for final distribution verification.
 
 ## Public Python API
 
 The following top-level imports constitute the provisional public API for the
-0.1 series. Existing module-level imports remain available. Interfaces may
+0.x series. Existing module-level imports remain available. Interfaces may
 change before 1.0; numerical behavior is not changed by these re-exports.
 
 ### Numerical differentiation
@@ -92,10 +92,7 @@ python -m sdmodeler --help
 python -m pip check
 ```
 
-Development status: **alpha**. The maintainer verified installation from TestPyPI
-and production PyPI and passed the public API smoke test on Windows with Python 3.14.
-Full scientific regression verification remains deferred; passing a smoke test
-is not evidence of general numerical validity or production readiness.
+Development status: **alpha**. The maintainer verified the 0.1.0 release from TestPyPI and production PyPI on Windows with Python 3.14. The queueing implementation has subsequent cross-platform software test evidence; scientific regression and research-project integration remain deferred. Software tests are not evidence of general empirical predictive validity or production readiness.
 
 ## Citation and reproducibility
 
@@ -110,7 +107,7 @@ The PyPI 0.1.0 distributions were built from source commit
 Licensed under the [Apache License, Version 2.0](LICENSE).
 Third-party dependencies remain subject to their respective licenses.
 
-## Queueing-aware fluid forecasting (0.2.0 development branch)
+## Queueing-aware fluid forecasting (0.2.0)
 
 The additive `sdmodeler.queueing` API models a **deterministic fluid approximation
 to waiting queue depth**, in job-equivalents, for a single work-conserving station
@@ -161,5 +158,5 @@ Scientific validation requires a separately approved held-out experiment;
 synthetic tests and mathematical identities do not establish accuracy on real
 software. Historical evaluation-normalized NRMSE remains in the legacy API.
 
-The development metadata is 0.2.0.dev0. This branch has not been released or
-published and does not change the existing general-model API.
+Version 0.2.0 adds this module without changing the existing general-model API.
+Historical replay and research-project integration remain unverified; the maintainer has approved this alpha release with these limitations. Do not infer a scientifically validated queue model from the software test results.

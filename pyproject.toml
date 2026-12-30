@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sdmodeler"
-version = "0.2.0.dev0"
+version = "0.2.0"
 description = "Scientific modeling and identification of software dynamical systems"
 readme = "README.md"
 requires-python = ">=3.13"

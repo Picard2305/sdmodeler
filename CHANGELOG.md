@@ -1,12 +1,23 @@
 # Changelog
 
-## [0.2.0.dev0] — Unreleased development increment
+## [0.2.0] - 2026-12-30
 
-- Add deterministic reflected fluid waiting-depth forecasting, service-capacity
-  provenance, training-only normalization and fixed-grid validation.
-- Add independent fluid conservation diagnostics and synthetic acceptance tests.
-- Historical reproduction and confirmatory scientific evaluation are not included;
-  no new published release or production-readiness claim.
+### Added
+- Deterministic reflected fluid waiting-depth forecasting for a single station.
+- Configured and training/calibration service capacity with explicit provenance.
+- Training-only run-balanced normalization, fixed-grid trajectory evaluation,
+  and independent fluid conservation diagnostics.
+- Synthetic acceptance, unit, property, compatibility, and installation tests.
+
+### Verification and limitations
+- The underlying development implementation passed 73 tests with no skips on
+  Linux and Windows using Python 3.13 and 3.14; the release workflow verifies
+  the final distributions independently.
+- Alpha research software: historical replay, research-project integration,
+  and independent held-out empirical predictive validation remain unverified.
+  The maintainer explicitly approved release with these limitations.
+- No stochastic or network queues, waiting-time distributions, or production-
+  readiness claims. Existing general-model API remains unchanged.
 
 ## [0.1.0] - 2026-12-30
 
