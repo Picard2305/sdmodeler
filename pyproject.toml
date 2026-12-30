@@ -12,6 +12,27 @@ license = "Apache-2.0"
 license-files = ["LICENSE"]
 dependencies = ["numpy", "pandas", "pydantic>=2", "pysindy>=2.1,<3", "scikit-learn"]
 
+authors = [{name = "Joseph Felkins"}]
+maintainers = [{name = "Joseph Felkins"}]
+keywords = ["system identification", "dynamical systems", "SINDy", "software telemetry", "scientific computing", "sparse regression"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+Homepage = "https://github.com/Picard2305/sdmodeler"
+Repository = "https://github.com/Picard2305/sdmodeler"
+Documentation = "https://github.com/Picard2305/sdmodeler#readme"
+Issues = "https://github.com/Picard2305/sdmodeler/issues"
+Changelog = "https://github.com/Picard2305/sdmodeler/blob/main/CHANGELOG.md"
+
 [project.optional-dependencies]
 plotting = ["matplotlib"]
 yaml = ["PyYAML"]
