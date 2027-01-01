@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sdmodeler"
-version = "0.2.0"
+version = "0.3.0"
 description = "Scientific modeling and identification of software dynamical systems"
 readme = "README.md"
 requires-python = ">=3.13"
@@ -14,7 +14,7 @@ dependencies = ["numpy", "pandas", "pydantic>=2", "pysindy>=2.1,<3", "scikit-lea
 
 authors = [{name = "Joseph Felkins"}]
 maintainers = [{name = "Joseph Felkins"}]
-keywords = ["system identification", "dynamical systems", "SINDy", "software telemetry", "scientific computing", "sparse regression"]
+keywords = ["system identification", "dynamical systems", "SINDy", "software telemetry", "scientific computing", "sparse regression", "queueing networks", "fluid models"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",

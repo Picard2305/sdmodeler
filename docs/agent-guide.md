@@ -1,17 +1,17 @@
 # AI-assisted usage guide
 
-This guide documents the released 0.2.0 contracts and clearly labeled unreleased network additions to sdmodeler, an alpha Python library for mathematical
+This guide documents the 0.3.0 contracts of sdmodeler, an alpha Python library for mathematical
 modeling of software telemetry. It is equally useful to human developers.
 Install the version under investigation rather than assuming the latest branch
-matches an installed distribution.
+matches an installed distribution. Install from the checkout until 0.3.0 is published.
 
 ```sh
-python -m pip install sdmodeler==0.2.0
+python -m pip install sdmodeler==0.3.0
 python -m pip check
 ```
 
 Python 3.13 or newer is required by [pyproject.toml](../pyproject.toml).
-The release was verified on Linux and Windows with 3.13 and 3.14.
+The network implementation passed Linux and Windows verification with 3.13 and 3.14. Final distribution checks are tracked separately.
 
 ## Choose the appropriate API
 
@@ -23,8 +23,8 @@ The release was verified on Linux and Windows with 3.13 and 3.14.
 | Validate candidate model against a segment | `sdmodeler.validate_model` | [validation.py](../validation.py) |
 | Print equations, select reliable candidates, serialize models | `format_equations`, `reliable_candidates`, `model_to_dict`, `model_from_dict`, `export_fit_results` from `sdmodeler` | [reporting.py](../reporting.py) |
 | Forecast fluid waiting queue depth for a known schedule | `sdmodeler.queueing.simulate_reflected_queue` | [reflected.py](../queueing/reflected.py) |
-| Forecast an open fluid network (unreleased checkout only) | `sdmodeler.queueing.simulate_reflected_network` | [network.py](../queueing/network.py) |
-| Audit independently supplied network flow arrays (unreleased) | `sdmodeler.queueing.audit_network_conservation` | [network_validation.py](../queueing/network_validation.py) |
+| Forecast an open fluid network | `sdmodeler.queueing.simulate_reflected_network` | [network.py](../queueing/network.py) |
+| Audit independently supplied network flow arrays | `sdmodeler.queueing.audit_network_conservation` | [network_validation.py](../queueing/network_validation.py) |
 | Estimate or configure constant service capacity | `configured_capacity`, `estimate_service_capacity` from `sdmodeler.queueing` | [capacity.py](../queueing/capacity.py) |
 | Freeze training normalization and evaluate held-out trajectories | `fit_training_scale`, `evaluate_queue_trajectory` from `sdmodeler.queueing` | [queueing/validation.py](../queueing/validation.py) |
 | Check independent fluid removal and unused capacity | `sdmodeler.queueing.audit_fluid_conservation` | [queueing/validation.py](../queueing/validation.py) |
@@ -89,7 +89,7 @@ starts remove waiting jobs. Gross flows are in job-equivalents. See
 Measured and FIFO-inferred service duration evidence have distinct labels.
 Do not manufacture observations or treat a provenance label as proof.
 
-## Unreleased network API
+## Reflected network API (0.3.0)
 
 Use [the network example](../examples/queue_network.py), [functional specification](queueing_network_functional_specification.md) and [technical specification](queueing_network_technical_specification.md). The network uses row-origin static substochastic routing with an exit reachable from each station, immutable interval-by-node controls, and exact-rational certification of the coupled work-conserving solve. It preserves fluid waiting-depth semantics, not physical completion or transit timing. Do not infer release availability from checkout exports.
 
@@ -143,7 +143,7 @@ conventions.
 
 See the [evaluation implementation](../queueing/validation.py) for exact
 constructor requirements and [changelog](../CHANGELOG.md) for scientific
-limitations. Do not claim exact FIFO, stochastic/network queueing,
+limitations. Do not claim exact FIFO, stochastic or discrete-event queueing,
 waiting-time distributions, production readiness or independent empirical
 validation of the released model. Tests establish specified implementation
 behavior, not accuracy on every real software system.
@@ -164,4 +164,4 @@ test requires `SDMODELER_WHEEL_PYTHON` to point to a fresh environment's
 interpreter; without it, the test skips. Follow the actual workflow and
 report skips, failures and unused platform coverage.
 
-For repository changes, see [AGENTS.md](../AGENTS.md).
+For repository changes, see [AGENTS.md](../AGENTS.md). For versioning and publication, see [the release procedure](release.md).

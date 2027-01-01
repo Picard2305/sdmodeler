@@ -16,9 +16,9 @@ differentiation, forward simulation, and deterministic fluid queue forecasting
 to investigate these questions. It is intended for researchers and engineers
 studying software performance and dynamical systems.
 
-**Status:** Alpha research software. Version 0.2.0 has cross-platform software
-verification, but independent empirical validation of the released queueing
-implementation remains pending.
+**Status:** Alpha research software. Version 0.3.0 adds deterministic reflected
+queueing networks. Cross-platform software verification of the network
+implementation has passed; independent empirical predictive validation remains pending.
 
 ## Installation
 
@@ -28,10 +28,10 @@ Install from [PyPI](https://pypi.org/project/sdmodeler/) using Python 3.13 or ne
 python -m pip install sdmodeler
 ```
 
-For reproducible experiments with this release, pin the version:
+For reproducible experiments with version 0.3.0, pin the version after it is published to PyPI. Before publication, install the 0.3.0 checkout with `python -m pip install .`:
 
 ```sh
-python -m pip install sdmodeler==0.2.0
+python -m pip install sdmodeler==0.3.0
 ```
 
 ## Quickstart: Forecast a software queue
@@ -83,12 +83,12 @@ This is a synthetic demonstration of the mathematical implementation, not
 evidence of forecast accuracy on production telemetry. See
 [queueing assumptions and API](#queueing-assumptions-and-api) for details.
 
-## Development checkout: reflected queueing networks (unreleased)
+## Quickstart: Reflected queueing networks (0.3.0)
 
-The development branch adds a deterministic open, single-class fluid network
-model. This API is **not available in the published 0.2.0 distribution**.
-Install the checkout in an isolated environment with `python -m pip install .`
-and run [examples/queue_network.py](examples/queue_network.py).
+Version 0.3.0 adds a deterministic open, single-class fluid network model.
+The network API is not available in 0.2.0. Run
+[examples/queue_network.py](examples/queue_network.py) after installing 0.3.0
+or the corresponding checkout.
 
 ```python
 from sdmodeler.queueing import ArrivalKind, simulate_reflected_network
@@ -124,6 +124,8 @@ and [requirements traceability](docs/requirements_traceability.md).
 | Forward simulation | Simulate fitted models from initial conditions and control inputs. |
 | Model validation | Evaluate candidate models and report validation results. |
 | Fluid queue forecasting | Predict approximate waiting depth given a known arrival schedule and constant capacity. |
+| Reflected queueing networks | Forecast interconnected waiting depths with routing, feedback and time-dependent capacity. |
+| Network conservation auditing | Check local and global material balance from independently supplied arrays. |
 | Capacity estimation | Estimate fluid service capacity from eligible training or independent calibration service durations. |
 | Queue trajectory evaluation | Compare predictions on a fixed grid using training-only normalization and explicit diagnostics. |
 | Model persistence | Serialize fitted models and export model results to JSON. |
@@ -226,6 +228,8 @@ admission; use RETROSPECTIVE_ADMITTED for retrospectively observed admitted
 rates. The output includes immutable time, depth and interval flow arrays and
 capacity provenance. A configured rate is not a measured service capacity.
 
+- `simulate_reflected_network` models an open network using static fractional routing and known capacity schedules.
+- `audit_network_conservation` checks independently supplied network flow and depth records.
 - `reflected_queue_step` computes the reflected endpoint and gross flow amounts.
 - `estimate_service_capacity` uses the pooled inverse mean of complete positive
   service durations from explicitly declared training or independent calibration
@@ -262,11 +266,14 @@ python -m sdmodeler --help
 python -m pip check
 ```
 
-Version 0.2.0 adds the queueing module without changing the existing
-general-model API. Historical replay, scientific regression, research-project
+Version 0.2.0 introduced the scalar queueing module. Version 0.3.0 adds the
+network API without changing the existing scalar and general-model APIs.
+The [network verification workflow](https://github.com/Picard2305/sdmodeler/actions/runs/53081295580)
+passed all four OS/Python combinations before release preparation. Final
+distribution verification is recorded separately in the release workflow. Historical replay, scientific regression, research-project
 integration, and independent held-out empirical predictive validation remain
-unverified or deferred. The maintainer approved this alpha release with
-these limitations.
+unverified or deferred. The maintainer approved the 0.2.0 alpha release with these limitations;
+0.3.0 publication requires separate approval.
 
 Software tests and mathematical identities are not evidence of general empirical
 predictive validity or production readiness. The earlier 0.1.0 release was
@@ -281,6 +288,8 @@ See the [release workflow](.github/workflows/release.yml) and
 - [AI-assisted usage guide](docs/agent-guide.md): public API selection, configuration schema and scientific contracts.
 - [Machine-readable public API index](docs/public-api.json) and [LLM documentation index](llms.txt).
 - [Runnable queue forecast example](examples/queue_forecast.py).
+- [Runnable network forecast example](examples/queue_network.py).
+- [Release procedure](docs/release.md).
 - [Repository agent instructions](AGENTS.md).
 - [Public Python API](#public-python-api)
 - [Queueing assumptions and API](#queueing-assumptions-and-api)

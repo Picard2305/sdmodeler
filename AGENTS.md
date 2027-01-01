@@ -41,9 +41,9 @@ directory. Use Python 3.13 or newer as declared by the package.
 
 ## Scientific contracts
 
-- The released 0.2.0 queueing API describes a deterministic single-station, constant-capacity,
+- The scalar queueing API (introduced in 0.2.0) describes a deterministic single-station, constant-capacity,
   unlimited-buffer fluid approximation to *waiting depth* (job-equivalents).
-  The unreleased network API uses open, static fractional routing of instantaneous
+  The network API (introduced in 0.3.0) uses open, static fractional routing of instantaneous
   fluid removals, not service completions. Neither model is exact FIFO or stochastic.
   See the [network specification](docs/queueing_network_technical_specification.md).
 - Queue rate inputs are nonnegative and known for each half-open interval
@@ -70,4 +70,5 @@ See the [agent guide](docs/agent-guide.md) for local smoke commands and
 The installation test can skip outside a dedicated installed-wheel environment;
 report that skip, and do not label a partial run as full release verification.
 Do not publish a release or change production infrastructure as part of an
-ordinary documentation or code change.
+ordinary documentation or code change. Follow [the release procedure](docs/release.md);
+production publication requires separate maintainer approval and explicit version confirmation.

@@ -1,6 +1,6 @@
 # Network functional specification
 
-Approved design baseline: 9eff6210 (0.2.0). This is an unreleased development addition.
+Approved design baseline: 9eff6210 (0.2.0). Implemented for version 0.3.0.
 
 ## 2. Functional specification
 

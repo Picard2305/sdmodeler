@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "package": "sdmodeler",
-  "package_version": "0.2.0",
+  "package_version": "0.3.0",
   "python_requires": ">=3.13",
   "status": "alpha",
   "source_of_truth": "Each module's __all__ in the source tree for the installed version.",
@@ -74,5 +74,5 @@
       ]
     }
   ],
-  "scope": "Development checkout; network exports are unreleased and are not in the published 0.2.0 distribution."
+  "scope": "Version 0.3.0 API; network exports are not present in 0.2.0. Verify installed version and publication status separately."
 }
