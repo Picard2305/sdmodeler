@@ -3,7 +3,7 @@
 This guide documents the 0.3.0 contracts of sdmodeler, an alpha Python library for mathematical
 modeling of software telemetry. It is equally useful to human developers.
 Install the version under investigation rather than assuming the latest branch
-matches an installed distribution. Install from the checkout until 0.3.0 is published.
+matches an installed distribution. The 0.3.0 release is published; main-branch documentation may include unreleased improvements.
 
 ```sh
 python -m pip install sdmodeler==0.3.0
@@ -29,7 +29,7 @@ The network implementation passed Linux and Windows verification with 3.13 and 3
 | Freeze training normalization and evaluate held-out trajectories | `fit_training_scale`, `evaluate_queue_trajectory` from `sdmodeler.queueing` | [queueing/validation.py](../queueing/validation.py) |
 | Check independent fluid removal and unused capacity | `sdmodeler.queueing.audit_fluid_conservation` | [queueing/validation.py](../queueing/validation.py) |
 
-Use the [JSON export index](public-api.json) for a compact list of public names.
+Use the [JSON API index](public-api.json) for public names, source-derived signatures, parameter types, scientific constraints, and related examples. See the [index format and maintenance guide](public-api-index.md).
 The installed version's `__all__` and implementation are authoritative;
 names that happen to be importable from implementation modules are not
 necessarily supported top-level APIs.
@@ -101,9 +101,7 @@ of shape (samples,) or (samples, states) and matching time array and returns
 a `DifferentiationResult` with `dx`, method and parameters.
 
 Fitting requires a caller-supplied pandas DataFrame with a uniform datetime
-index and state/control columns required by the configuration. The current
-README fitting example is not a self-contained dataset example. Do not
-invent the input schema or fill scientific choices merely to make code run.
+index and state/control columns required by the configuration. Run the self-contained [synthetic modeling quickstart](../examples/public_api_quickstart.py) and [queue evaluation example](../examples/queue_evaluation.py) to exercise the APIs offline. Their fixtures are not empirical telemetry. Do not invent the input schema or fill scientific choices merely to make code run.
 
 ### Machine-readable configuration schema
 
