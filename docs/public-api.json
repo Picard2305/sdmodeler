@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "package": "sdmodeler",
+  "package_version": "0.2.0",
+  "python_requires": ">=3.13",
+  "status": "alpha",
+  "source_of_truth": "Each module's __all__ in the source tree for the installed version.",
+  "modules": [
+    {
+      "module": "sdmodeler",
+      "source": "../__init__.py",
+      "exports": [
+        "DifferentiationConfig",
+        "DifferentiationMethod",
+        "DifferentiationResult",
+        "differentiate",
+        "PipelineConfig",
+        "DeployBoundary",
+        "CandidateResult",
+        "FitResult",
+        "FittedModel",
+        "run_fitting_workflow",
+        "FeatureLibraryConfig",
+        "ValidationConfig",
+        "ValidationResult",
+        "simulate_forward",
+        "validate_model",
+        "format_equations",
+        "reliable_candidates",
+        "model_to_dict",
+        "model_from_dict",
+        "export_fit_results"
+      ]
+    },
+    {
+      "module": "sdmodeler.queueing",
+      "source": "../queueing/__init__.py",
+      "exports": [
+        "ArrayLike",
+        "Capacity",
+        "CapacityKind",
+        "DurationSourceKind",
+        "RunIdentity",
+        "ServiceDurationRun",
+        "configured_capacity",
+        "estimate_service_capacity",
+        "ArrivalKind",
+        "ForecastResult",
+        "StepResult",
+        "reflected_queue_step",
+        "simulate_reflected_queue",
+        "ConservationAudit",
+        "Diagnostic",
+        "DiagnosticStatus",
+        "Eligibility",
+        "EvaluationPlan",
+        "EvaluationResult",
+        "EvaluationStatus",
+        "PredictionFailure",
+        "QueueMetrics",
+        "ReasonCode",
+        "RecoverySpec",
+        "TrainingScale",
+        "TrainingSeries",
+        "Trajectory",
+        "audit_fluid_conservation",
+        "evaluate_queue_trajectory",
+        "fit_training_scale"
+      ]
+    }
+  ]
+}
