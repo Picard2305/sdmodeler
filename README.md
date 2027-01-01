@@ -1,10 +1,28 @@
 # sdmodeler
 
-Scientific modeling and identification of software dynamical systems.
+[![PyPI](https://img.shields.io/pypi/v/sdmodeler)](https://pypi.org/project/sdmodeler/)
+[![Python](https://img.shields.io/pypi/pyversions/sdmodeler)](https://pypi.org/project/sdmodeler/)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
+
+**Scientific Python tools for discovering, simulating, and validating dynamical
+models of software systems from telemetry.**
+
+How does a software system respond when request arrivals change? When does a
+queue accumulate, and when does it drain? Can observed telemetry be explained
+by a useful differential equation?
+
+sdmodeler brings together sparse system identification, numerical
+differentiation, forward simulation, and deterministic fluid queue forecasting
+to investigate these questions. It is intended for researchers and engineers
+studying software performance and dynamical systems.
+
+**Status:** Alpha research software. Version 0.2.0 has cross-platform software
+verification, but independent empirical validation of the released queueing
+implementation remains pending.
 
 ## Installation
 
-Install the published package from [PyPI](https://pypi.org/project/sdmodeler/):
+Install from [PyPI](https://pypi.org/project/sdmodeler/) using Python 3.13 or newer:
 
 ```sh
 python -m pip install sdmodeler
@@ -16,13 +34,80 @@ For reproducible experiments with this release, pin the version:
 python -m pip install sdmodeler==0.2.0
 ```
 
-Requires Python 3.13 or newer. The queueing development implementation passed the full installed-wheel suite on Linux and Windows with Python 3.13 and 3.14. See the release workflow for final distribution verification.
+## Quickstart: Forecast a software queue
 
-## Public Python API
+This self-contained example needs no cloud credentials or external dataset.
+Consider a single work-conserving station with a configured fluid service
+capacity of 18 jobs per second. Given a synthetic schedule of admitted job
+arrival rates, forecast waiting queue depth at five observation times.
 
-The following top-level imports constitute the provisional public API for the
-0.x series. Existing module-level imports remain available. Interfaces may
-change before 1.0; numerical behavior is not changed by these re-exports.
+```python
+from sdmodeler.queueing import ArrivalKind, configured_capacity, simulate_reflected_queue
+
+capacity = configured_capacity(18.0)  # jobs/s
+result = simulate_reflected_queue(
+    time=[0, 1, 3, 3.5, 5],  # seconds
+    arrival_rates=[10, 25, 0, 18],  # jobs/s; one rate per half-open interval
+    service_capacity=capacity,
+    initial_queue=0,
+    arrival_kind=ArrivalKind.ADMITTED_SCHEDULE,
+    schedule_id="synthetic-irregular-001",
+)
+assert result.queue_depth.tolist() == [0, 0, 14, 5, 5]
+```
+
+The expected waiting-depth trajectory is:
+
+| Time (seconds) | Waiting depth (job-equivalents) |
+| ---: | ---: |
+| 0 | 0 |
+| 1 | 0 |
+| 3 | 14 |
+| 3.5 | 5 |
+| 5 | 5 |
+
+The queue grows while arrivals exceed capacity, drains when capacity exceeds
+arrivals, and cannot fall below zero.
+
+For constant rates over each interval, the reflected fluid model is
+
+```math
+q_{k+1} = \max\left(0,\ q_k + (\lambda_k - \mu)\Delta t_k\right).
+```
+
+Here, $q_k$ is waiting depth in job-equivalents, $\lambda_k$ is the known
+arrival rate over the interval, $\mu$ is constant service capacity, and
+$\Delta t_k$ is the interval duration in seconds.
+
+This is a synthetic demonstration of the mathematical implementation, not
+evidence of forecast accuracy on production telemetry. See
+[queueing assumptions and API](#queueing-assumptions-and-api) for details.
+
+## What can sdmodeler do?
+
+| Capability | Use |
+| --- | --- |
+| Numerical differentiation | Estimate derivatives from sampled time series. |
+| Sparse system identification | Fit candidate dynamical models to configured telemetry. |
+| Forward simulation | Simulate fitted models from initial conditions and control inputs. |
+| Model validation | Evaluate candidate models and report validation results. |
+| Fluid queue forecasting | Predict approximate waiting depth given a known arrival schedule and constant capacity. |
+| Capacity estimation | Estimate fluid service capacity from eligible training or independent calibration service durations. |
+| Queue trajectory evaluation | Compare predictions on a fixed grid using training-only normalization and explicit diagnostics. |
+| Model persistence | Serialize fitted models and export model results to JSON. |
+
+### Where it fits
+
+- **[PySINDy](https://github.com/dynamicslab/pysindy)** provides general-purpose
+  sparse system identification and is a dependency of sdmodeler. sdmodeler
+  applies these methods within a software-telemetry modeling workflow.
+- **[SimPy](https://simpy.readthedocs.io/)** supports process-based discrete-event
+  simulation. sdmodeler's current queueing module instead provides a deterministic
+  fluid approximation; it does not replace an exact FIFO or discrete-event simulator.
+- **[SciPy](https://scipy.org/)** provides general scientific numerical algorithms.
+  sdmodeler concentrates on modeling and validating software-system behavior.
+
+## Modeling examples
 
 ### Numerical differentiation
 
@@ -65,7 +150,16 @@ is not a substitute for independent held-out experiments. Call
 `config.assert_ready_for_production_run()` before using production data;
 the Python fitting workflow does not perform that readiness check itself.
 
-### API reference
+The telemetry fitting example requires a caller-provided telemetry DataFrame
+and a valid configuration file; it is not a standalone quickstart.
+
+## Public Python API
+
+The following top-level imports constitute the provisional public API for the
+0.x series. Existing module-level imports remain available. Interfaces may
+change before 1.0; numerical behavior is not changed by these re-exports.
+
+### General modeling API
 
 | Area | Public names |
 | --- | --- |
@@ -84,51 +178,14 @@ JSON; its default includes reliable and unvalidated Tier 3 candidates.
 Other module-level functions and classes remain accessible but are not
 designated as part of the top-level API.
 
-## Verify installation
+### Queueing assumptions and API
 
-```sh
-python -c "import sdmodeler; print(sdmodeler.__file__); print(sdmodeler.__all__)"
-python -m sdmodeler --help
-python -m pip check
-```
-
-Development status: **alpha**. The maintainer verified the 0.1.0 release from TestPyPI and production PyPI on Windows with Python 3.14. The queueing implementation has subsequent cross-platform software test evidence; scientific regression and research-project integration remain deferred. Software tests are not evidence of general empirical predictive validity or production readiness.
-
-## Citation and reproducibility
-
-See [CITATION.cff](CITATION.cff) for citation metadata and the
-[CHANGELOG.md](CHANGELOG.md) for release history. Cite the package version and
-record the source commit and dependency versions used in each experiment.
-The PyPI 0.1.0 distributions were built from source commit
-[`e34ccf0`](https://github.com/Picard2305/sdmodeler/commit/e34ccf0d214648fe479f82b869c60869a9e987e4).
-
-## License
-
-Licensed under the [Apache License, Version 2.0](LICENSE).
-Third-party dependencies remain subject to their respective licenses.
-
-## Queueing-aware fluid forecasting (0.2.0)
-
-The additive `sdmodeler.queueing` API models a **deterministic fluid approximation
-to waiting queue depth**, in job-equivalents, for a single work-conserving station
-with constant capacity and unlimited buffer. It is not an exact FIFO simulator:
-waiting jobs leave the physical queue on service start, not completion. It does
-not predict individual job waiting times or unknown future demand.
-
-```python
-from sdmodeler.queueing import ArrivalKind, configured_capacity, simulate_reflected_queue
-
-capacity = configured_capacity(18.0)  # jobs/s
-result = simulate_reflected_queue(
-    time=[0, 1, 3, 3.5, 5],  # seconds
-    arrival_rates=[10, 25, 0, 18],  # jobs/s; one rate per half-open interval
-    service_capacity=capacity,
-    initial_queue=0,
-    arrival_kind=ArrivalKind.ADMITTED_SCHEDULE,
-    schedule_id="synthetic-irregular-001",
-)
-assert result.queue_depth.tolist() == [0, 0, 14, 5, 5]
-```
+The additive `sdmodeler.queueing` API introduced in 0.2.0 models a
+**deterministic fluid approximation to waiting queue depth**, in
+job-equivalents, for a single work-conserving station with constant capacity
+and unlimited buffer. It is not an exact FIFO simulator: waiting jobs leave
+the physical queue on service start, not completion. It does not predict
+individual job waiting times or unknown future demand.
 
 Arrival rates are nonnegative known input, not a forecast of demand. Offered
 requests, accepted/enqueued jobs, service starts and completions are distinct
@@ -158,5 +215,56 @@ Scientific validation requires a separately approved held-out experiment;
 synthetic tests and mathematical identities do not establish accuracy on real
 software. Historical evaluation-normalized NRMSE remains in the legacy API.
 
-Version 0.2.0 adds this module without changing the existing general-model API.
-Historical replay and research-project integration remain unverified; the maintainer has approved this alpha release with these limitations. Do not infer a scientifically validated queue model from the software test results.
+## Verification and scientific limitations
+
+The [0.2.0 release workflow](https://github.com/Picard2305/sdmodeler/actions/runs/52739058109)
+successfully verified the release distributions on Linux and Windows with
+Python 3.13 and 3.14. The installed-wheel suite required at least 73 tests
+with zero skips. Source distribution installation and smoke checks also passed.
+
+Verify your own installation:
+
+```sh
+python -c "import sdmodeler; print(sdmodeler.__file__); print(sdmodeler.__all__)"
+python -m sdmodeler --help
+python -m pip check
+```
+
+Version 0.2.0 adds the queueing module without changing the existing
+general-model API. Historical replay, scientific regression, research-project
+integration, and independent held-out empirical predictive validation remain
+unverified or deferred. The maintainer approved this alpha release with
+these limitations.
+
+Software tests and mathematical identities are not evidence of general empirical
+predictive validity or production readiness. The earlier 0.1.0 release was
+verified by the maintainer from TestPyPI and production PyPI on Windows with
+Python 3.14.
+
+See the [release workflow](.github/workflows/release.yml) and
+[CHANGELOG.md](CHANGELOG.md) for verification details and release history.
+
+## Documentation and support
+
+- [Public Python API](#public-python-api)
+- [Queueing assumptions and API](#queueing-assumptions-and-api)
+- [Release history](CHANGELOG.md)
+- [GitHub releases](https://github.com/Picard2305/sdmodeler/releases)
+- [Report an issue or suggest an example](https://github.com/Picard2305/sdmodeler/issues)
+
+When reporting a numerical or modeling issue, include the package version,
+Python version, platform, input data or a minimal reproducible example,
+configuration, and expected versus observed behavior.
+
+## Citation and reproducibility
+
+See [CITATION.cff](CITATION.cff) for citation metadata and the
+[CHANGELOG.md](CHANGELOG.md) for release history. Cite the package version and
+record the source commit and dependency versions used in each experiment.
+The PyPI 0.1.0 distributions were built from source commit
+[`e34ccf0`](https://github.com/Picard2305/sdmodeler/commit/e34ccf0d214648fe479f82b869c60869a9e987e4).
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE).
+Third-party dependencies remain subject to their respective licenses.
