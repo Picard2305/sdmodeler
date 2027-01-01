@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+- Enrich the public API discovery index with source-derived signatures,
+  curated usage constraints and runnable synthetic examples; add drift checks.
+  No change to runtime exports, signatures or model behavior.
+
 ## [0.3.0]
 
 ### Added

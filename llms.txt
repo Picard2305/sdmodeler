@@ -3,7 +3,7 @@
 > Alpha scientific Python library for software telemetry system identification, numerical differentiation, forward simulation, deterministic reflected fluid queue forecasting, service-capacity estimation and trajectory validation.
 
 Package: sdmodeler on PyPI. Python >=3.13. Apache-2.0. Documented version: 0.3.0. Check PyPI for publication status.
-Install after publication: python -m pip install sdmodeler==0.3.0 (before publication: install from checkout).
+Install the released version: python -m pip install sdmodeler==0.3.0. Main-branch documentation may include unreleased improvements.
 
 The general API is exported by sdmodeler; queueing-specific functions and records
 are exported by sdmodeler.queueing. The queueing model approximates waiting depth
@@ -16,7 +16,10 @@ other libraries.
 
 - [README](https://github.com/Picard2305/sdmodeler/blob/main/README.md): purpose, installation, quickstart, API and limitations.
 - [Agent guide](https://github.com/Picard2305/sdmodeler/blob/main/docs/agent-guide.md): task-to-API mapping, argument conventions, config schema and verification.
-- [Public API index (JSON)](https://raw.githubusercontent.com/Picard2305/sdmodeler/main/docs/public-api.json): machine-readable module exports.
+- [Public API index (JSON)](https://raw.githubusercontent.com/Picard2305/sdmodeler/main/docs/public-api.json): machine-readable exports, signatures, parameter types, constraints and related examples.
+- [API index format](https://github.com/Picard2305/sdmodeler/blob/main/docs/public-api-index.md): metadata semantics and regeneration checks.
+- [General modeling example](https://github.com/Picard2305/sdmodeler/blob/main/examples/public_api_quickstart.py): synthetic differentiation, fitting, simulation and serialization.
+- [Queue evaluation example](https://github.com/Picard2305/sdmodeler/blob/main/examples/queue_evaluation.py): capacity, frozen normalization, held-out scoring and fluid accounting.
 - [Queue forecast example](https://github.com/Picard2305/sdmodeler/blob/main/examples/queue_forecast.py): runnable offline synthetic example.
 - [Repository agent instructions](https://github.com/Picard2305/sdmodeler/blob/main/AGENTS.md): contribution and scientific verification constraints.
 

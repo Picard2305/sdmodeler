@@ -1,0 +1,446 @@
+{
+  "sdmodeler": {
+    "DifferentiationConfig": {
+      "category": "differentiation",
+      "summary": "Select derivative estimator and Savitzky–Golay parameters.",
+      "constraints": "Choose estimator and smoothing against the sampling grid and noise; defaults do not establish accuracy.",
+      "examples": [
+        "../examples/public_api_quickstart.py"
+      ]
+    },
+    "DifferentiationMethod": {
+      "category": "differentiation",
+      "summary": "Available numerical differentiation methods.",
+      "constraints": "Spline and total-variation wrappers use fixed parameters in this version.",
+      "examples": [
+        "../examples/public_api_quickstart.py"
+      ]
+    },
+    "DifferentiationResult": {
+      "category": "differentiation",
+      "summary": "Derivative array and estimator provenance.",
+      "constraints": "The derivative may contain estimator-dependent error; inspect the method and parameters.",
+      "examples": [
+        "../examples/public_api_quickstart.py"
+      ]
+    },
+    "differentiate": {
+      "category": "differentiation",
+      "summary": "Estimate sampled state derivatives with respect to time.",
+      "constraints": "Use NumPy time and state arrays with matching sample counts; states may be one-dimensional or samples by states. This is numerical differentiation, not identification.",
+      "examples": [
+        "../examples/public_api_quickstart.py"
+      ]
+    },
+    "PipelineConfig": {
+      "category": "telemetry_modeling",
+      "summary": "Configuration for segmentation, state/control roles, feature construction, fitting and validation.",
+      "constraints": "Requires ingestion settings; use model_json_schema and model_validate for nested configuration. Production-readiness check is explicit, not automatic.",
+      "examples": [
+        "../examples/public_api_quickstart.py"
+      ]
+    },
+    "DeployBoundary": {
+      "category": "telemetry_modeling",
+      "summary": "Deployment boundary used to segment telemetry.",
+      "constraints": "Specify actual deployment evidence; crossing a deployment boundary requires explicit configuration.",
+      "examples": [
+        "../examples/public_api_quickstart.py"
+      ]
+    },
+    "CandidateResult": {
+      "category": "telemetry_modeling",
+      "summary": "Pairs a fitted candidate with its validation result.",
+      "constraints": "A candidate is not necessarily reliable or independently validated.",
+      "examples": [
+        "../examples/public_api_quickstart.py"
+      ]
+    },
+    "FitResult": {
+      "category": "telemetry_modeling",
+      "summary": "Groups fitting and validation candidates for a segment and mode.",
+      "constraints": "May contain multiple candidates; inspect their validation outcomes.",
+      "examples": [
+        "../examples/public_api_quickstart.py"
+      ]
+    },
+    "FittedModel": {
+      "category": "telemetry_modeling",
+      "summary": "Stores the identified coefficients, features, state/control order and fitting metadata.",
+      "constraints": "Preserve feature-library configuration separately for simulation; fitting does not impose nonnegativity or causal validity.",
+      "examples": [
+        "../examples/public_api_quickstart.py"
+      ]
+    },
+    "run_fitting_workflow": {
+      "category": "telemetry_modeling",
+      "summary": "Segment telemetry, fit candidate equations and validate their trajectories.",
+      "constraints": "Provide a uniformly sampled datetime-indexed DataFrame and configured state/control columns. Validation is on the fitted segment, not independent holdout; unusable segments may be excluded.",
+      "examples": [
+        "../examples/public_api_quickstart.py"
+      ]
+    },
+    "FeatureLibraryConfig": {
+      "category": "telemetry_modeling",
+      "summary": "Configure feature tiers and conditioning diagnostics.",
+      "constraints": "Fourier tier must be fitted separately from fast-timescale tiers; feature order must match the fitted coefficients.",
+      "examples": [
+        "../examples/public_api_quickstart.py"
+      ]
+    },
+    "ValidationConfig": {
+      "category": "telemetry_modeling",
+      "summary": "Configure legacy forward-validation horizon, metric and acceptance threshold.",
+      "constraints": "Horizon is in minutes; metric determines threshold direction. This is not the queueing held-out evaluation protocol.",
+      "examples": [
+        "../examples/public_api_quickstart.py"
+      ]
+    },
+    "ValidationResult": {
+      "category": "telemetry_modeling",
+      "summary": "Legacy forward-validation trajectories, score and reliability status.",
+      "constraints": "Check applicable before using optional score or trajectories; not applicable is not a passing result.",
+      "examples": [
+        "../examples/public_api_quickstart.py"
+      ]
+    },
+    "simulate_forward": {
+      "category": "telemetry_modeling",
+      "summary": "Integrate fitted state-feedback equations using fixed-step RK4.",
+      "constraints": "Use matching feature configuration, initial state and control columns. Control at ending index is held for each step; no automatic reflection or nonnegativity.",
+      "examples": [
+        "../examples/public_api_quickstart.py"
+      ]
+    },
+    "validate_model": {
+      "category": "telemetry_modeling",
+      "summary": "Compare a simulated candidate with a trailing validation window.",
+      "constraints": "Mutates model validation fields; uniform samples required. Fourier candidates and inadequate windows may be inapplicable. Same-segment validation is not independent.",
+      "examples": [
+        "../examples/public_api_quickstart.py"
+      ]
+    },
+    "format_equations": {
+      "category": "telemetry_modeling",
+      "summary": "Render fitted equations as human-readable strings.",
+      "constraints": "Coefficient precision is presentation only; retain full coefficients for scientific calculations.",
+      "examples": [
+        "../examples/public_api_quickstart.py"
+      ]
+    },
+    "reliable_candidates": {
+      "category": "telemetry_modeling",
+      "summary": "Select candidates marked reliable by validation.",
+      "constraints": "Excludes candidates without a positive reliability result; does not prove generalization.",
+      "examples": [
+        "../examples/public_api_quickstart.py"
+      ]
+    },
+    "model_to_dict": {
+      "category": "telemetry_modeling",
+      "summary": "Serialize fitted model metadata and coefficients to a dictionary.",
+      "constraints": "Keep matching feature-library configuration and dependency provenance separately.",
+      "examples": [
+        "../examples/public_api_quickstart.py"
+      ]
+    },
+    "model_from_dict": {
+      "category": "telemetry_modeling",
+      "summary": "Reconstruct a fitted model from serialized model data.",
+      "constraints": "Use compatible model dictionaries; deserialization does not establish scientific validity.",
+      "examples": [
+        "../examples/public_api_quickstart.py"
+      ]
+    },
+    "export_fit_results": {
+      "category": "telemetry_modeling",
+      "summary": "Write fitted candidate models to a JSON file.",
+      "constraints": "Default includes reliable candidates and non-forward-validated Fourier candidates; reliable_only=False preserves all candidates.",
+      "examples": [
+        "../examples/public_api_quickstart.py"
+      ]
+    }
+  },
+  "sdmodeler.queueing": {
+    "ArrayLike": {
+      "category": "reflected_queue",
+      "summary": "Array input type alias used by queueing functions.",
+      "constraints": "Actual shape, numeric, finite and nonnegativity requirements depend on the function.",
+      "examples": [
+        "../examples/queue_forecast.py"
+      ]
+    },
+    "Capacity": {
+      "category": "capacity",
+      "summary": "Frozen effective service-rate and evidence record.",
+      "constraints": "Configured capacity cannot claim measured evidence; estimated rate equals reciprocal mean duration.",
+      "examples": [
+        "../examples/queue_evaluation.py"
+      ]
+    },
+    "CapacityKind": {
+      "category": "capacity",
+      "summary": "Labels configured, training-derived and calibration-derived capacity.",
+      "constraints": "Labels describe provenance, not proof of eligibility.",
+      "examples": [
+        "../examples/queue_evaluation.py"
+      ]
+    },
+    "DurationSourceKind": {
+      "category": "capacity",
+      "summary": "Distinguishes measured durations from FIFO-inferred durations.",
+      "constraints": "Do not mix both evidence sources in one capacity estimate.",
+      "examples": [
+        "../examples/queue_evaluation.py"
+      ]
+    },
+    "RunIdentity": {
+      "category": "capacity",
+      "summary": "Identifies a run and its workload realization.",
+      "constraints": "Both identifiers must be nonempty; either matching identifier constitutes training overlap during evaluation.",
+      "examples": [
+        "../examples/queue_evaluation.py"
+      ]
+    },
+    "ServiceDurationRun": {
+      "category": "capacity",
+      "summary": "Eligible and complete duration evidence for a single run.",
+      "constraints": "Durations must be finite positive seconds; flags must be boolean. FIFO-inferred durations are not a FIFO simulator.",
+      "examples": [
+        "../examples/queue_evaluation.py"
+      ]
+    },
+    "configured_capacity": {
+      "category": "capacity",
+      "summary": "Construct a supplied constant effective service rate.",
+      "constraints": "Finite nonnegative jobs/second; no measured evidence is implied.",
+      "examples": [
+        "../examples/queue_forecast.py"
+      ]
+    },
+    "estimate_service_capacity": {
+      "category": "capacity",
+      "summary": "Estimate capacity as reciprocal of pooled mean duration.",
+      "constraints": "Use complete eligible durations, declared disjoint training or calibration cohort, homogeneous source kind; not a general multi-server estimator.",
+      "examples": [
+        "../examples/queue_evaluation.py"
+      ]
+    },
+    "ArrivalKind": {
+      "category": "reflected_queue",
+      "summary": "Distinguishes admitted schedules, configured proxies and retrospective admissions.",
+      "constraints": "A proxy is not evidence of admitted arrivals; no prediction of unknown demand.",
+      "examples": [
+        "../examples/queue_forecast.py"
+      ]
+    },
+    "ForecastResult": {
+      "category": "reflected_queue",
+      "summary": "Frozen scalar fluid trajectory and interval accounting.",
+      "constraints": "Waiting depth uses job-equivalents; immutable arrays; removals are not completed job counts.",
+      "examples": [
+        "../examples/queue_forecast.py"
+      ]
+    },
+    "StepResult": {
+      "category": "reflected_queue",
+      "summary": "One reflected scalar interval's depth, arrivals, capacity and flows.",
+      "constraints": "Output uses job-equivalents, not discrete event counts.",
+      "examples": [
+        "../examples/queue_forecast.py"
+      ]
+    },
+    "reflected_queue_step": {
+      "category": "reflected_queue",
+      "summary": "Compute one work-conserving reflected scalar step.",
+      "constraints": "Nonnegative finite inputs and positive interval length; q_next=max(0,q+(lambda-mu)dt). Removal is limited by work and capacity.",
+      "examples": [
+        "../examples/queue_forecast.py"
+      ]
+    },
+    "simulate_reflected_queue": {
+      "category": "reflected_queue",
+      "summary": "Forecast fluid waiting depth from a known piecewise-constant arrival schedule.",
+      "constraints": "Finite increasing times, one nonnegative rate per half-open interval, constant capacity and nonnegative initial depth; no individual waiting times.",
+      "examples": [
+        "../examples/queue_forecast.py"
+      ]
+    },
+    "ConservationAudit": {
+      "category": "queue_evaluation",
+      "summary": "Scalar fluid conservation residuals and violations.",
+      "constraints": "Inspect passed and first violating interval; not a job-lifecycle audit.",
+      "examples": [
+        "../examples/queue_evaluation.py"
+      ]
+    },
+    "Diagnostic": {
+      "category": "queue_evaluation",
+      "summary": "Recovery or divergence diagnostic with status and optional time.",
+      "constraints": "Undefined or unreached events must not be treated as zero time.",
+      "examples": [
+        "../examples/queue_evaluation.py"
+      ]
+    },
+    "DiagnosticStatus": {
+      "category": "queue_evaluation",
+      "summary": "Status of a recovery or divergence diagnostic.",
+      "constraints": "Consult status before interpreting optional timestamps.",
+      "examples": [
+        "../examples/queue_evaluation.py"
+      ]
+    },
+    "Eligibility": {
+      "category": "queue_evaluation",
+      "summary": "Supplied evaluation eligibility decision and supporting evidence.",
+      "constraints": "Flags and references are caller-declared evidence, not automatic empirical proof.",
+      "examples": [
+        "../examples/queue_evaluation.py"
+      ]
+    },
+    "EvaluationPlan": {
+      "category": "queue_evaluation",
+      "summary": "Frozen uniform scoring grid and protocol with training-derived scale.",
+      "constraints": "Positive step size; initialization sample excluded from metrics, schedule and provenance must align.",
+      "examples": [
+        "../examples/queue_evaluation.py"
+      ]
+    },
+    "EvaluationResult": {
+      "category": "queue_evaluation",
+      "summary": "Outcome of attempted held-out evaluation, reasons and optional metrics.",
+      "constraints": "Invalid/ineligible/failed outcomes can have no metrics; inspect status rather than silently dropping runs.",
+      "examples": [
+        "../examples/queue_evaluation.py"
+      ]
+    },
+    "EvaluationStatus": {
+      "category": "queue_evaluation",
+      "summary": "Classification of evaluation outcome.",
+      "constraints": "A non-scored outcome is not a successful prediction.",
+      "examples": [
+        "../examples/queue_evaluation.py"
+      ]
+    },
+    "PredictionFailure": {
+      "category": "queue_evaluation",
+      "summary": "Explicit prediction failure reason, optional time and detail.",
+      "constraints": "Only supported prediction-failure reason codes are accepted; do not replace failures with scores.",
+      "examples": [
+        "../examples/queue_evaluation.py"
+      ]
+    },
+    "QueueMetrics": {
+      "category": "queue_evaluation",
+      "summary": "Error, peak, normalization, recovery and divergence measures.",
+      "constraints": "Errors exclude initialization; undefined normalization and recovery may be None; negative predictions are counted, not clipped.",
+      "examples": [
+        "../examples/queue_evaluation.py"
+      ]
+    },
+    "ReasonCode": {
+      "category": "queue_evaluation",
+      "summary": "Machine-readable evaluation reason codes.",
+      "constraints": "Retain reason codes when reporting failures or ineligibility.",
+      "examples": [
+        "../examples/queue_evaluation.py"
+      ]
+    },
+    "RecoverySpec": {
+      "category": "queue_evaluation",
+      "summary": "Predeclared recovery threshold and stabilization interval.",
+      "constraints": "Transition must lie within the evaluation horizon; baseline, tolerance and stabilization are nonnegative.",
+      "examples": [
+        "../examples/queue_evaluation.py"
+      ]
+    },
+    "TrainingScale": {
+      "category": "queue_evaluation",
+      "summary": "Frozen run-balanced population mean, SD and training provenance.",
+      "constraints": "Scale is defined only above tolerance; do not fit on held-out trajectories.",
+      "examples": [
+        "../examples/queue_evaluation.py"
+      ]
+    },
+    "TrainingSeries": {
+      "category": "queue_evaluation",
+      "summary": "One eligible training waiting-depth series and preprocessing provenance.",
+      "constraints": "Finite nonnegative depths and aligned increasing times; use identical preprocessing across cohort.",
+      "examples": [
+        "../examples/queue_evaluation.py"
+      ]
+    },
+    "Trajectory": {
+      "category": "queue_evaluation",
+      "summary": "Observed or predicted waiting-depth samples and provenance.",
+      "constraints": "Invalid input is captured for classification; negative comparator predictions are retained, not projected away.",
+      "examples": [
+        "../examples/queue_evaluation.py"
+      ]
+    },
+    "audit_fluid_conservation": {
+      "category": "queue_evaluation",
+      "summary": "Independently check scalar flow balance, available work, work conservation and unused capacity.",
+      "constraints": "Supply aligned interval removals and unused capacity in jobs and constant capacity in jobs/second; invalid shapes raise; violations return failed audit.",
+      "examples": [
+        "../examples/queue_evaluation.py"
+      ]
+    },
+    "evaluate_queue_trajectory": {
+      "category": "queue_evaluation",
+      "summary": "Score a held-out trajectory against a frozen evaluation plan.",
+      "constraints": "Require matching grid, schedule and eligible disjoint run/workload evidence; initialize comparisons consistently (the evaluator excludes initialization from metrics but does not enforce equal initial depths). Inspect status and missing metrics.",
+      "examples": [
+        "../examples/queue_evaluation.py"
+      ]
+    },
+    "fit_training_scale": {
+      "category": "queue_evaluation",
+      "summary": "Compute run-balanced population SD from declared training series.",
+      "constraints": "Each run receives equal weight; require matching cohort and eligible common preprocessing, scale below tolerance is undefined.",
+      "examples": [
+        "../examples/queue_evaluation.py"
+      ]
+    },
+    "NetworkForecastResult": {
+      "category": "reflected_network",
+      "summary": "Frozen network forecast, routing, capacity provenance and interval flows.",
+      "constraints": "State arrays are time by station; rates/flows are interval by station; waiting depth only.",
+      "examples": [
+        "../examples/queue_network.py"
+      ]
+    },
+    "simulate_reflected_network": {
+      "category": "reflected_network",
+      "summary": "Solve coupled deterministic reflected fluid queues with routing and feedback.",
+      "constraints": "External rates shape (intervals, stations); capacities vector or interval matrix; initial queues vector; static nonnegative row-origin square substochastic routing with exit reachable from every station. Half-open controls; zero transit delay, no FIFO lifecycle. Numerical certification errors are surfaced.",
+      "examples": [
+        "../examples/queue_network.py"
+      ]
+    },
+    "NetworkNumericalError": {
+      "category": "reflected_network",
+      "summary": "Arithmetic error when network solver cannot certify a result.",
+      "constraints": "Do not silently clip, retry with fabricated controls or report an uncertified forecast.",
+      "examples": [
+        "../examples/queue_network.py"
+      ]
+    },
+    "NetworkConservationAudit": {
+      "category": "reflected_network",
+      "summary": "Network conservation residuals and interval violation indicators.",
+      "constraints": "Inspect passed and residuals; accounting check is not independent empirical validation.",
+      "examples": [
+        "../examples/queue_network.py"
+      ]
+    },
+    "audit_network_conservation": {
+      "category": "reflected_network",
+      "summary": "Check local and global network flow conservation and routing.",
+      "constraints": "Provide original controls and independently supplied, aligned depth/flow arrays; use network routing and capacity conventions. Violations return failed audit; malformed inputs raise.",
+      "examples": [
+        "../examples/queue_network.py"
+      ]
+    }
+  }
+}

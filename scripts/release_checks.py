@@ -83,7 +83,9 @@ def artifacts(dist, root=ROOT):
     with tarfile.open(sdist) as archive:
         names = set(archive.getnames())
         required = ("CITATION.cff", "CHANGELOG.md", "LICENSE", "docs/public-api.json",
-                    "docs/release.md", "examples/queue_network.py",
+                    "docs/release.md", "docs/public-api-index.md", "docs/public-api-notes.json",
+                    "scripts/generate_public_api.py", "examples/public_api_quickstart.py",
+                    "examples/queue_evaluation.py", "examples/queue_network.py",
                     *("queueing/" + name for name in QUEUE_MODULES))
         for name in required:
             require(f"{prefix}/{name}" in names, f"missing sdist file {name}")

@@ -6,3 +6,4 @@ recursive-include docs *.md *.json
 recursive-include examples *.py
 recursive-include tests *.py
 include scripts/release_checks.py
+include scripts/generate_public_api.py

@@ -28,7 +28,7 @@ Install from [PyPI](https://pypi.org/project/sdmodeler/) using Python 3.13 or ne
 python -m pip install sdmodeler
 ```
 
-For reproducible experiments with version 0.3.0, pin the version after it is published to PyPI. Before publication, install the 0.3.0 checkout with `python -m pip install .`:
+For reproducible experiments, pin the published version 0.3.0:
 
 ```sh
 python -m pip install sdmodeler==0.3.0
@@ -269,11 +269,11 @@ python -m pip check
 Version 0.2.0 introduced the scalar queueing module. Version 0.3.0 adds the
 network API without changing the existing scalar and general-model APIs.
 The [network verification workflow](https://github.com/Picard2305/sdmodeler/actions/runs/53081295580)
-passed all four OS/Python combinations before release preparation. Final
-distribution verification is recorded separately in the release workflow. Historical replay, scientific regression, research-project
-integration, and independent held-out empirical predictive validation remain
-unverified or deferred. The maintainer approved the 0.2.0 alpha release with these limitations;
-0.3.0 publication requires separate approval.
+passed all four OS/Python combinations before release preparation. The
+[0.3.0 release workflow](https://github.com/Picard2305/sdmodeler/actions/runs/53083840448)
+verified the release distributions. Historical replay, scientific regression,
+research-project integration, and independent held-out empirical predictive
+validation remain unverified or deferred. The published releases are alpha software.
 
 Software tests and mathematical identities are not evidence of general empirical
 predictive validity or production readiness. The earlier 0.1.0 release was
@@ -286,9 +286,10 @@ See the [release workflow](.github/workflows/release.yml) and
 ## Documentation and support
 
 - [AI-assisted usage guide](docs/agent-guide.md): public API selection, configuration schema and scientific contracts.
-- [Machine-readable public API index](docs/public-api.json) and [LLM documentation index](llms.txt).
+- [Machine-readable public API index](docs/public-api.json), including signatures, types, scientific constraints and example links; [index format and maintenance](docs/public-api-index.md); [LLM documentation index](llms.txt).
 - [Runnable queue forecast example](examples/queue_forecast.py).
 - [Runnable network forecast example](examples/queue_network.py).
+- [Runnable general modeling quickstart](examples/public_api_quickstart.py) and [held-out queue evaluation example](examples/queue_evaluation.py).
 - [Release procedure](docs/release.md).
 - [Repository agent instructions](AGENTS.md).
 - [Public Python API](#public-python-api)

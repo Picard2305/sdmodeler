@@ -30,7 +30,861 @@
         "model_to_dict",
         "model_from_dict",
         "export_fit_results"
-      ]
+      ],
+      "symbols": {
+        "DifferentiationConfig": {
+          "kind": "configuration",
+          "signature": "(*, method: DifferentiationMethod = DifferentiationMethod.SAVITZKY_GOLAY, savgol_window_length: int = 11, savgol_polyorder: int = 3) -> None",
+          "parameters": [
+            {
+              "name": "method",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "DifferentiationMethod",
+              "default": "DifferentiationMethod.SAVITZKY_GOLAY",
+              "required": false
+            },
+            {
+              "name": "savgol_window_length",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "int",
+              "default": "11",
+              "required": false
+            },
+            {
+              "name": "savgol_polyorder",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "int",
+              "default": "3",
+              "required": false
+            }
+          ],
+          "return_annotation": "None",
+          "implementation": "../config.py",
+          "category": "differentiation",
+          "summary": "Select derivative estimator and Savitzky–Golay parameters.",
+          "constraints": "Choose estimator and smoothing against the sampling grid and noise; defaults do not establish accuracy.",
+          "examples": [
+            "../examples/public_api_quickstart.py"
+          ]
+        },
+        "DifferentiationMethod": {
+          "kind": "enum",
+          "enum_values": {
+            "FINITE_DIFFERENCE": "finite_difference",
+            "SAVITZKY_GOLAY": "savitzky_golay",
+            "SPLINE": "spline",
+            "TOTAL_VARIATION": "total_variation"
+          },
+          "signature": null,
+          "parameters": null,
+          "return_annotation": null,
+          "implementation": "../config.py",
+          "category": "differentiation",
+          "summary": "Available numerical differentiation methods.",
+          "constraints": "Spline and total-variation wrappers use fixed parameters in this version.",
+          "examples": [
+            "../examples/public_api_quickstart.py"
+          ]
+        },
+        "DifferentiationResult": {
+          "kind": "dataclass",
+          "signature": "(dx: np.ndarray, method: DifferentiationMethod, params: dict[str, Any]) -> None",
+          "parameters": [
+            {
+              "name": "dx",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "np.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "method",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "DifferentiationMethod",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "params",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "dict[str, Any]",
+              "default": null,
+              "required": true
+            }
+          ],
+          "return_annotation": "None",
+          "implementation": "../identification/differentiation.py",
+          "category": "differentiation",
+          "summary": "Derivative array and estimator provenance.",
+          "constraints": "The derivative may contain estimator-dependent error; inspect the method and parameters.",
+          "examples": [
+            "../examples/public_api_quickstart.py"
+          ]
+        },
+        "differentiate": {
+          "kind": "function",
+          "signature": "(x: np.ndarray, t: np.ndarray, config: DifferentiationConfig) -> DifferentiationResult",
+          "parameters": [
+            {
+              "name": "x",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "np.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "t",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "np.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "config",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "DifferentiationConfig",
+              "default": null,
+              "required": true
+            }
+          ],
+          "return_annotation": "DifferentiationResult",
+          "implementation": "../identification/differentiation.py",
+          "category": "differentiation",
+          "summary": "Estimate sampled state derivatives with respect to time.",
+          "constraints": "Use NumPy time and state arrays with matching sample counts; states may be one-dimensional or samples by states. This is numerical differentiation, not identification.",
+          "examples": [
+            "../examples/public_api_quickstart.py"
+          ]
+        },
+        "PipelineConfig": {
+          "kind": "configuration",
+          "signature": "(*, ingestion: IngestionConfig, segmentation: SegmentationConfig = <factory>, plant_controller_split: PlantControllerSplitConfig = <factory>, mode_switching: ModeSwitchingConfig = <factory>, feature_library: FeatureLibraryConfig = <factory>, differentiation: DifferentiationConfig = <factory>, optimizer: OptimizerConfig = <factory>, validation: ValidationConfig = <factory>, open_design_questions: OpenDesignQuestions = <factory>) -> None",
+          "parameters": [
+            {
+              "name": "ingestion",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "IngestionConfig",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "segmentation",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "SegmentationConfig",
+              "default": "<factory>",
+              "required": false
+            },
+            {
+              "name": "plant_controller_split",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "PlantControllerSplitConfig",
+              "default": "<factory>",
+              "required": false
+            },
+            {
+              "name": "mode_switching",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "ModeSwitchingConfig",
+              "default": "<factory>",
+              "required": false
+            },
+            {
+              "name": "feature_library",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "FeatureLibraryConfig",
+              "default": "<factory>",
+              "required": false
+            },
+            {
+              "name": "differentiation",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "DifferentiationConfig",
+              "default": "<factory>",
+              "required": false
+            },
+            {
+              "name": "optimizer",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "OptimizerConfig",
+              "default": "<factory>",
+              "required": false
+            },
+            {
+              "name": "validation",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "ValidationConfig",
+              "default": "<factory>",
+              "required": false
+            },
+            {
+              "name": "open_design_questions",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "OpenDesignQuestions",
+              "default": "<factory>",
+              "required": false
+            }
+          ],
+          "return_annotation": "None",
+          "implementation": "../config.py",
+          "category": "telemetry_modeling",
+          "summary": "Configuration for segmentation, state/control roles, feature construction, fitting and validation.",
+          "constraints": "Requires ingestion settings; use model_json_schema and model_validate for nested configuration. Production-readiness check is explicit, not automatic.",
+          "examples": [
+            "../examples/public_api_quickstart.py"
+          ]
+        },
+        "DeployBoundary": {
+          "kind": "dataclass",
+          "signature": "(deploy_id: str, start: pd.Timestamp) -> None",
+          "parameters": [
+            {
+              "name": "deploy_id",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "str",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "start",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "pd.Timestamp",
+              "default": null,
+              "required": true
+            }
+          ],
+          "return_annotation": "None",
+          "implementation": "../data/segmentation.py",
+          "category": "telemetry_modeling",
+          "summary": "Deployment boundary used to segment telemetry.",
+          "constraints": "Specify actual deployment evidence; crossing a deployment boundary requires explicit configuration.",
+          "examples": [
+            "../examples/public_api_quickstart.py"
+          ]
+        },
+        "CandidateResult": {
+          "kind": "dataclass",
+          "signature": "(model: FittedModel, validation: ValidationResult) -> None",
+          "parameters": [
+            {
+              "name": "model",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "FittedModel",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "validation",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "ValidationResult",
+              "default": null,
+              "required": true
+            }
+          ],
+          "return_annotation": "None",
+          "implementation": "../identification/fitting.py",
+          "category": "telemetry_modeling",
+          "summary": "Pairs a fitted candidate with its validation result.",
+          "constraints": "A candidate is not necessarily reliable or independently validated.",
+          "examples": [
+            "../examples/public_api_quickstart.py"
+          ]
+        },
+        "FitResult": {
+          "kind": "dataclass",
+          "signature": "(segment_metadata: SegmentMetadata, mode_segment: ModeSegment, candidate_results: list[CandidateResult] = <factory>) -> None",
+          "parameters": [
+            {
+              "name": "segment_metadata",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "SegmentMetadata",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "mode_segment",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "ModeSegment",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "candidate_results",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "list[CandidateResult]",
+              "default": "<factory>",
+              "required": false
+            }
+          ],
+          "return_annotation": "None",
+          "implementation": "../identification/fitting.py",
+          "category": "telemetry_modeling",
+          "summary": "Groups fitting and validation candidates for a segment and mode.",
+          "constraints": "May contain multiple candidates; inspect their validation outcomes.",
+          "examples": [
+            "../examples/public_api_quickstart.py"
+          ]
+        },
+        "FittedModel": {
+          "kind": "dataclass",
+          "signature": "(coefficients: np.ndarray, feature_names: list[str], x_variables: list[str], u_variables: list[str], library_tiers: list[FeatureLibraryTier], condition_number: float, condition_number_warning: Optional[str], differentiation_method: str, differentiation_params: dict[str, Any], optimizer_method: str, sparsity_threshold: float, n_nonzero_terms: int, segment_metadata: SegmentMetadata, mode_label: str, sample_count: int, r_squared: float, validation_score: Optional[float] = None, is_reliable: Optional[bool] = None, feature_library_config: Optional[FeatureLibraryConfig] = None, validation_metric: Optional[DivergenceMetric] = None) -> None",
+          "parameters": [
+            {
+              "name": "coefficients",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "np.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "feature_names",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "list[str]",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "x_variables",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "list[str]",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "u_variables",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "list[str]",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "library_tiers",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "list[FeatureLibraryTier]",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "condition_number",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "condition_number_warning",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "Optional[str]",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "differentiation_method",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "str",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "differentiation_params",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "dict[str, Any]",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "optimizer_method",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "str",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "sparsity_threshold",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "n_nonzero_terms",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "int",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "segment_metadata",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "SegmentMetadata",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "mode_label",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "str",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "sample_count",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "int",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "r_squared",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "validation_score",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "Optional[float]",
+              "default": "None",
+              "required": false
+            },
+            {
+              "name": "is_reliable",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "Optional[bool]",
+              "default": "None",
+              "required": false
+            },
+            {
+              "name": "feature_library_config",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "Optional[FeatureLibraryConfig]",
+              "default": "None",
+              "required": false
+            },
+            {
+              "name": "validation_metric",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "Optional[DivergenceMetric]",
+              "default": "None",
+              "required": false
+            }
+          ],
+          "return_annotation": "None",
+          "implementation": "../identification/fitting.py",
+          "category": "telemetry_modeling",
+          "summary": "Stores the identified coefficients, features, state/control order and fitting metadata.",
+          "constraints": "Preserve feature-library configuration separately for simulation; fitting does not impose nonnegativity or causal validity.",
+          "examples": [
+            "../examples/public_api_quickstart.py"
+          ]
+        },
+        "run_fitting_workflow": {
+          "kind": "function",
+          "signature": "(df: pd.DataFrame, config: PipelineConfig, deploy_boundaries: Optional[list[DeployBoundary]] = None) -> list[FitResult]",
+          "parameters": [
+            {
+              "name": "df",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "pd.DataFrame",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "config",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "PipelineConfig",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "deploy_boundaries",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "Optional[list[DeployBoundary]]",
+              "default": "None",
+              "required": false
+            }
+          ],
+          "return_annotation": "list[FitResult]",
+          "implementation": "../identification/workflow.py",
+          "category": "telemetry_modeling",
+          "summary": "Segment telemetry, fit candidate equations and validate their trajectories.",
+          "constraints": "Provide a uniformly sampled datetime-indexed DataFrame and configured state/control columns. Validation is on the fitted segment, not independent holdout; unusable segments may be excluded.",
+          "examples": [
+            "../examples/public_api_quickstart.py"
+          ]
+        },
+        "FeatureLibraryConfig": {
+          "kind": "configuration",
+          "signature": "(*, enabled_tiers: list[FeatureLibraryTier] = <factory>, tier1: Tier1Config = <factory>, tier2: Optional[Tier2Config] = None, tier3: Optional[Tier3Config] = None, condition_number_warning_threshold: float = 10000000000.0) -> None",
+          "parameters": [
+            {
+              "name": "enabled_tiers",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "list[FeatureLibraryTier]",
+              "default": "<factory>",
+              "required": false
+            },
+            {
+              "name": "tier1",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "Tier1Config",
+              "default": "<factory>",
+              "required": false
+            },
+            {
+              "name": "tier2",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "Optional[Tier2Config]",
+              "default": "None",
+              "required": false
+            },
+            {
+              "name": "tier3",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "Optional[Tier3Config]",
+              "default": "None",
+              "required": false
+            },
+            {
+              "name": "condition_number_warning_threshold",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "float",
+              "default": "10000000000.0",
+              "required": false
+            }
+          ],
+          "return_annotation": "None",
+          "implementation": "../config.py",
+          "category": "telemetry_modeling",
+          "summary": "Configure feature tiers and conditioning diagnostics.",
+          "constraints": "Fourier tier must be fitted separately from fast-timescale tiers; feature order must match the fitted coefficients.",
+          "examples": [
+            "../examples/public_api_quickstart.py"
+          ]
+        },
+        "ValidationConfig": {
+          "kind": "configuration",
+          "signature": "(*, horizon_minutes: float = 10.0, divergence_metric: DivergenceMetric = DivergenceMetric.NORMALIZED_RMSE, acceptance_threshold: float = 0.2) -> None",
+          "parameters": [
+            {
+              "name": "horizon_minutes",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "float",
+              "default": "10.0",
+              "required": false
+            },
+            {
+              "name": "divergence_metric",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "DivergenceMetric",
+              "default": "DivergenceMetric.NORMALIZED_RMSE",
+              "required": false
+            },
+            {
+              "name": "acceptance_threshold",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "float",
+              "default": "0.2",
+              "required": false
+            }
+          ],
+          "return_annotation": "None",
+          "implementation": "../config.py",
+          "category": "telemetry_modeling",
+          "summary": "Configure legacy forward-validation horizon, metric and acceptance threshold.",
+          "constraints": "Horizon is in minutes; metric determines threshold direction. This is not the queueing held-out evaluation protocol.",
+          "examples": [
+            "../examples/public_api_quickstart.py"
+          ]
+        },
+        "ValidationResult": {
+          "kind": "dataclass",
+          "signature": "(applicable: bool, reason: Optional[str] = None, predicted_trajectory: Optional[np.ndarray] = None, actual_trajectory: Optional[np.ndarray] = None, timestamps: Optional[pd.DatetimeIndex] = None, metric: Optional[DivergenceMetric] = None, score: Optional[float] = None, is_reliable: Optional[bool] = None) -> None",
+          "parameters": [
+            {
+              "name": "applicable",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "bool",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "reason",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "Optional[str]",
+              "default": "None",
+              "required": false
+            },
+            {
+              "name": "predicted_trajectory",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "Optional[np.ndarray]",
+              "default": "None",
+              "required": false
+            },
+            {
+              "name": "actual_trajectory",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "Optional[np.ndarray]",
+              "default": "None",
+              "required": false
+            },
+            {
+              "name": "timestamps",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "Optional[pd.DatetimeIndex]",
+              "default": "None",
+              "required": false
+            },
+            {
+              "name": "metric",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "Optional[DivergenceMetric]",
+              "default": "None",
+              "required": false
+            },
+            {
+              "name": "score",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "Optional[float]",
+              "default": "None",
+              "required": false
+            },
+            {
+              "name": "is_reliable",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "Optional[bool]",
+              "default": "None",
+              "required": false
+            }
+          ],
+          "return_annotation": "None",
+          "implementation": "../validation.py",
+          "category": "telemetry_modeling",
+          "summary": "Legacy forward-validation trajectories, score and reliability status.",
+          "constraints": "Check applicable before using optional score or trajectories; not applicable is not a passing result.",
+          "examples": [
+            "../examples/public_api_quickstart.py"
+          ]
+        },
+        "simulate_forward": {
+          "kind": "function",
+          "signature": "(model: FittedModel, initial_x: np.ndarray, u_trajectory: np.ndarray, dt: float, feature_library_config: FeatureLibraryConfig) -> np.ndarray",
+          "parameters": [
+            {
+              "name": "model",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "FittedModel",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "initial_x",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "np.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "u_trajectory",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "np.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "dt",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "feature_library_config",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "FeatureLibraryConfig",
+              "default": null,
+              "required": true
+            }
+          ],
+          "return_annotation": "np.ndarray",
+          "implementation": "../validation.py",
+          "category": "telemetry_modeling",
+          "summary": "Integrate fitted state-feedback equations using fixed-step RK4.",
+          "constraints": "Use matching feature configuration, initial state and control columns. Control at ending index is held for each step; no automatic reflection or nonnegativity.",
+          "examples": [
+            "../examples/public_api_quickstart.py"
+          ]
+        },
+        "validate_model": {
+          "kind": "function",
+          "signature": "(model: FittedModel, mode_segment_frame: pd.DataFrame, feature_library_config: FeatureLibraryConfig, config: ValidationConfig) -> ValidationResult",
+          "parameters": [
+            {
+              "name": "model",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "FittedModel",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "mode_segment_frame",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "pd.DataFrame",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "feature_library_config",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "FeatureLibraryConfig",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "config",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "ValidationConfig",
+              "default": null,
+              "required": true
+            }
+          ],
+          "return_annotation": "ValidationResult",
+          "implementation": "../validation.py",
+          "category": "telemetry_modeling",
+          "summary": "Compare a simulated candidate with a trailing validation window.",
+          "constraints": "Mutates model validation fields; uniform samples required. Fourier candidates and inadequate windows may be inapplicable. Same-segment validation is not independent.",
+          "examples": [
+            "../examples/public_api_quickstart.py"
+          ]
+        },
+        "format_equations": {
+          "kind": "function",
+          "signature": "(model: FittedModel, coefficient_precision: int = 4) -> list[str]",
+          "parameters": [
+            {
+              "name": "model",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "FittedModel",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "coefficient_precision",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "int",
+              "default": "4",
+              "required": false
+            }
+          ],
+          "return_annotation": "list[str]",
+          "implementation": "../reporting.py",
+          "category": "telemetry_modeling",
+          "summary": "Render fitted equations as human-readable strings.",
+          "constraints": "Coefficient precision is presentation only; retain full coefficients for scientific calculations.",
+          "examples": [
+            "../examples/public_api_quickstart.py"
+          ]
+        },
+        "reliable_candidates": {
+          "kind": "function",
+          "signature": "(fit_results: list[FitResult]) -> list[FittedModel]",
+          "parameters": [
+            {
+              "name": "fit_results",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "list[FitResult]",
+              "default": null,
+              "required": true
+            }
+          ],
+          "return_annotation": "list[FittedModel]",
+          "implementation": "../reporting.py",
+          "category": "telemetry_modeling",
+          "summary": "Select candidates marked reliable by validation.",
+          "constraints": "Excludes candidates without a positive reliability result; does not prove generalization.",
+          "examples": [
+            "../examples/public_api_quickstart.py"
+          ]
+        },
+        "model_to_dict": {
+          "kind": "function",
+          "signature": "(model: FittedModel) -> dict",
+          "parameters": [
+            {
+              "name": "model",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "FittedModel",
+              "default": null,
+              "required": true
+            }
+          ],
+          "return_annotation": "dict",
+          "implementation": "../reporting.py",
+          "category": "telemetry_modeling",
+          "summary": "Serialize fitted model metadata and coefficients to a dictionary.",
+          "constraints": "Keep matching feature-library configuration and dependency provenance separately.",
+          "examples": [
+            "../examples/public_api_quickstart.py"
+          ]
+        },
+        "model_from_dict": {
+          "kind": "function",
+          "signature": "(data: dict) -> FittedModel",
+          "parameters": [
+            {
+              "name": "data",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "dict",
+              "default": null,
+              "required": true
+            }
+          ],
+          "return_annotation": "FittedModel",
+          "implementation": "../reporting.py",
+          "category": "telemetry_modeling",
+          "summary": "Reconstruct a fitted model from serialized model data.",
+          "constraints": "Use compatible model dictionaries; deserialization does not establish scientific validity.",
+          "examples": [
+            "../examples/public_api_quickstart.py"
+          ]
+        },
+        "export_fit_results": {
+          "kind": "function",
+          "signature": "(fit_results: list[FitResult], path: str, *, reliable_only: bool = True) -> None",
+          "parameters": [
+            {
+              "name": "fit_results",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "list[FitResult]",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "path",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "str",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "reliable_only",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "bool",
+              "default": "True",
+              "required": false
+            }
+          ],
+          "return_annotation": "None",
+          "implementation": "../reporting.py",
+          "category": "telemetry_modeling",
+          "summary": "Write fitted candidate models to a JSON file.",
+          "constraints": "Default includes reliable candidates and non-forward-validated Fourier candidates; reliable_only=False preserves all candidates.",
+          "examples": [
+            "../examples/public_api_quickstart.py"
+          ]
+        }
+      }
     },
     {
       "module": "sdmodeler.queueing",
@@ -71,7 +925,1864 @@
         "NetworkNumericalError",
         "NetworkConservationAudit",
         "audit_network_conservation"
-      ]
+      ],
+      "symbols": {
+        "ArrayLike": {
+          "kind": "type_alias",
+          "implementation": "../queueing/_inputs.py",
+          "alias": "list[int | float] | tuple[int | float, ...] | numpy.ndarray",
+          "signature": null,
+          "parameters": null,
+          "return_annotation": null,
+          "category": "reflected_queue",
+          "summary": "Array input type alias used by queueing functions.",
+          "constraints": "Actual shape, numeric, finite and nonnegativity requirements depend on the function.",
+          "examples": [
+            "../examples/queue_forecast.py"
+          ]
+        },
+        "Capacity": {
+          "kind": "dataclass",
+          "signature": "(rate_jobs_per_second: float, kind: sdmodeler.queueing.capacity.CapacityKind, source_reference: str, run_identities: tuple[sdmodeler.queueing.capacity.RunIdentity, ...] = (), count: int | None = None, mean_service_seconds: float | None = None) -> None",
+          "parameters": [
+            {
+              "name": "rate_jobs_per_second",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "kind",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "sdmodeler.queueing.capacity.CapacityKind",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "source_reference",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "str",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "run_identities",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "tuple[sdmodeler.queueing.capacity.RunIdentity, ...]",
+              "default": "()",
+              "required": false
+            },
+            {
+              "name": "count",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "int | None",
+              "default": "None",
+              "required": false
+            },
+            {
+              "name": "mean_service_seconds",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float | None",
+              "default": "None",
+              "required": false
+            }
+          ],
+          "return_annotation": "None",
+          "implementation": "../queueing/capacity.py",
+          "category": "capacity",
+          "summary": "Frozen effective service-rate and evidence record.",
+          "constraints": "Configured capacity cannot claim measured evidence; estimated rate equals reciprocal mean duration.",
+          "examples": [
+            "../examples/queue_evaluation.py"
+          ]
+        },
+        "CapacityKind": {
+          "kind": "enum",
+          "enum_values": {
+            "CONFIGURED": "CONFIGURED",
+            "TRAINING_MEASURED": "TRAINING_MEASURED",
+            "TRAINING_FIFO_INFERRED": "TRAINING_FIFO_INFERRED",
+            "CALIBRATION_MEASURED": "CALIBRATION_MEASURED",
+            "CALIBRATION_FIFO_INFERRED": "CALIBRATION_FIFO_INFERRED"
+          },
+          "signature": null,
+          "parameters": null,
+          "return_annotation": null,
+          "implementation": "../queueing/capacity.py",
+          "category": "capacity",
+          "summary": "Labels configured, training-derived and calibration-derived capacity.",
+          "constraints": "Labels describe provenance, not proof of eligibility.",
+          "examples": [
+            "../examples/queue_evaluation.py"
+          ]
+        },
+        "DurationSourceKind": {
+          "kind": "enum",
+          "enum_values": {
+            "MEASURED": "MEASURED",
+            "FIFO_INFERRED": "FIFO_INFERRED"
+          },
+          "signature": null,
+          "parameters": null,
+          "return_annotation": null,
+          "implementation": "../queueing/capacity.py",
+          "category": "capacity",
+          "summary": "Distinguishes measured durations from FIFO-inferred durations.",
+          "constraints": "Do not mix both evidence sources in one capacity estimate.",
+          "examples": [
+            "../examples/queue_evaluation.py"
+          ]
+        },
+        "RunIdentity": {
+          "kind": "dataclass",
+          "signature": "(run_id: str, workload_realization_id: str) -> None",
+          "parameters": [
+            {
+              "name": "run_id",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "str",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "workload_realization_id",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "str",
+              "default": null,
+              "required": true
+            }
+          ],
+          "return_annotation": "None",
+          "implementation": "../queueing/capacity.py",
+          "category": "capacity",
+          "summary": "Identifies a run and its workload realization.",
+          "constraints": "Both identifiers must be nonempty; either matching identifier constitutes training overlap during evaluation.",
+          "examples": [
+            "../examples/queue_evaluation.py"
+          ]
+        },
+        "ServiceDurationRun": {
+          "kind": "dataclass",
+          "signature": "(identity: sdmodeler.queueing.capacity.RunIdentity, durations_seconds: list[int | float] | tuple[int | float, ...] | numpy.ndarray, source_kind: sdmodeler.queueing.capacity.DurationSourceKind, complete: bool, eligible: bool, source_reference: str) -> None",
+          "parameters": [
+            {
+              "name": "identity",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "sdmodeler.queueing.capacity.RunIdentity",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "durations_seconds",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "list[int | float] | tuple[int | float, ...] | numpy.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "source_kind",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "sdmodeler.queueing.capacity.DurationSourceKind",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "complete",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "bool",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "eligible",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "bool",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "source_reference",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "str",
+              "default": null,
+              "required": true
+            }
+          ],
+          "return_annotation": "None",
+          "implementation": "../queueing/capacity.py",
+          "category": "capacity",
+          "summary": "Eligible and complete duration evidence for a single run.",
+          "constraints": "Durations must be finite positive seconds; flags must be boolean. FIFO-inferred durations are not a FIFO simulator.",
+          "examples": [
+            "../examples/queue_evaluation.py"
+          ]
+        },
+        "configured_capacity": {
+          "kind": "function",
+          "signature": "(rate_jobs_per_second: float, *, source_reference: str = 'caller-configured') -> sdmodeler.queueing.capacity.Capacity",
+          "parameters": [
+            {
+              "name": "rate_jobs_per_second",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "source_reference",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "str",
+              "default": "'caller-configured'",
+              "required": false
+            }
+          ],
+          "return_annotation": "sdmodeler.queueing.capacity.Capacity",
+          "implementation": "../queueing/capacity.py",
+          "category": "capacity",
+          "summary": "Construct a supplied constant effective service rate.",
+          "constraints": "Finite nonnegative jobs/second; no measured evidence is implied.",
+          "examples": [
+            "../examples/queue_forecast.py"
+          ]
+        },
+        "estimate_service_capacity": {
+          "kind": "function",
+          "signature": "(runs: collections.abc.Sequence[sdmodeler.queueing.capacity.ServiceDurationRun], *, fit_cohort: collections.abc.Sequence[sdmodeler.queueing.capacity.RunIdentity], role: Literal['training', 'calibration'], source_reference: str) -> sdmodeler.queueing.capacity.Capacity",
+          "parameters": [
+            {
+              "name": "runs",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "collections.abc.Sequence[sdmodeler.queueing.capacity.ServiceDurationRun]",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "fit_cohort",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "collections.abc.Sequence[sdmodeler.queueing.capacity.RunIdentity]",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "role",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "Literal['training', 'calibration']",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "source_reference",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "str",
+              "default": null,
+              "required": true
+            }
+          ],
+          "return_annotation": "sdmodeler.queueing.capacity.Capacity",
+          "implementation": "../queueing/capacity.py",
+          "category": "capacity",
+          "summary": "Estimate capacity as reciprocal of pooled mean duration.",
+          "constraints": "Use complete eligible durations, declared disjoint training or calibration cohort, homogeneous source kind; not a general multi-server estimator.",
+          "examples": [
+            "../examples/queue_evaluation.py"
+          ]
+        },
+        "ArrivalKind": {
+          "kind": "enum",
+          "enum_values": {
+            "ADMITTED_SCHEDULE": "ADMITTED_SCHEDULE",
+            "CONFIGURED_PROXY": "CONFIGURED_PROXY",
+            "RETROSPECTIVE_ADMITTED": "RETROSPECTIVE_ADMITTED"
+          },
+          "signature": null,
+          "parameters": null,
+          "return_annotation": null,
+          "implementation": "../queueing/reflected.py",
+          "category": "reflected_queue",
+          "summary": "Distinguishes admitted schedules, configured proxies and retrospective admissions.",
+          "constraints": "A proxy is not evidence of admitted arrivals; no prediction of unknown demand.",
+          "examples": [
+            "../examples/queue_forecast.py"
+          ]
+        },
+        "ForecastResult": {
+          "kind": "dataclass",
+          "signature": "(time_seconds: numpy.ndarray, queue_depth: numpy.ndarray, interval_arrivals: numpy.ndarray, interval_capacity: numpy.ndarray, interval_removal: numpy.ndarray, interval_unused: numpy.ndarray, arrival_rates: numpy.ndarray, arrival_kind: sdmodeler.queueing.reflected.ArrivalKind, schedule_id: str, capacity: sdmodeler.queueing.capacity.Capacity) -> None",
+          "parameters": [
+            {
+              "name": "time_seconds",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "numpy.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "queue_depth",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "numpy.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "interval_arrivals",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "numpy.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "interval_capacity",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "numpy.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "interval_removal",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "numpy.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "interval_unused",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "numpy.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "arrival_rates",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "numpy.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "arrival_kind",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "sdmodeler.queueing.reflected.ArrivalKind",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "schedule_id",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "str",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "capacity",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "sdmodeler.queueing.capacity.Capacity",
+              "default": null,
+              "required": true
+            }
+          ],
+          "return_annotation": "None",
+          "implementation": "../queueing/reflected.py",
+          "category": "reflected_queue",
+          "summary": "Frozen scalar fluid trajectory and interval accounting.",
+          "constraints": "Waiting depth uses job-equivalents; immutable arrays; removals are not completed job counts.",
+          "examples": [
+            "../examples/queue_forecast.py"
+          ]
+        },
+        "StepResult": {
+          "kind": "dataclass",
+          "signature": "(queue_depth: float, arrivals: float, available_capacity: float, effective_removal: float, unused_capacity: float) -> None",
+          "parameters": [
+            {
+              "name": "queue_depth",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "arrivals",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "available_capacity",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "effective_removal",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "unused_capacity",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            }
+          ],
+          "return_annotation": "None",
+          "implementation": "../queueing/reflected.py",
+          "category": "reflected_queue",
+          "summary": "One reflected scalar interval's depth, arrivals, capacity and flows.",
+          "constraints": "Output uses job-equivalents, not discrete event counts.",
+          "examples": [
+            "../examples/queue_forecast.py"
+          ]
+        },
+        "reflected_queue_step": {
+          "kind": "function",
+          "signature": "(queue_depth: float, arrival_rate: float, service_capacity: float, dt: float) -> sdmodeler.queueing.reflected.StepResult",
+          "parameters": [
+            {
+              "name": "queue_depth",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "arrival_rate",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "service_capacity",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "dt",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            }
+          ],
+          "return_annotation": "sdmodeler.queueing.reflected.StepResult",
+          "implementation": "../queueing/reflected.py",
+          "category": "reflected_queue",
+          "summary": "Compute one work-conserving reflected scalar step.",
+          "constraints": "Nonnegative finite inputs and positive interval length; q_next=max(0,q+(lambda-mu)dt). Removal is limited by work and capacity.",
+          "examples": [
+            "../examples/queue_forecast.py"
+          ]
+        },
+        "simulate_reflected_queue": {
+          "kind": "function",
+          "signature": "(time: list[int | float] | tuple[int | float, ...] | numpy.ndarray, arrival_rates: list[int | float] | tuple[int | float, ...] | numpy.ndarray, service_capacity: sdmodeler.queueing.capacity.Capacity | float, initial_queue: float = 0.0, *, arrival_kind: sdmodeler.queueing.reflected.ArrivalKind, schedule_id: str) -> sdmodeler.queueing.reflected.ForecastResult",
+          "parameters": [
+            {
+              "name": "time",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "list[int | float] | tuple[int | float, ...] | numpy.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "arrival_rates",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "list[int | float] | tuple[int | float, ...] | numpy.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "service_capacity",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "sdmodeler.queueing.capacity.Capacity | float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "initial_queue",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": "0.0",
+              "required": false
+            },
+            {
+              "name": "arrival_kind",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "sdmodeler.queueing.reflected.ArrivalKind",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "schedule_id",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "str",
+              "default": null,
+              "required": true
+            }
+          ],
+          "return_annotation": "sdmodeler.queueing.reflected.ForecastResult",
+          "implementation": "../queueing/reflected.py",
+          "category": "reflected_queue",
+          "summary": "Forecast fluid waiting depth from a known piecewise-constant arrival schedule.",
+          "constraints": "Finite increasing times, one nonnegative rate per half-open interval, constant capacity and nonnegative initial depth; no individual waiting times.",
+          "examples": [
+            "../examples/queue_forecast.py"
+          ]
+        },
+        "ConservationAudit": {
+          "kind": "dataclass",
+          "signature": "(passed: bool, first_violating_interval: int | None, balance_residuals: np.ndarray, capacity_residuals: np.ndarray, removal_residuals: np.ndarray, unused_residuals: np.ndarray, violations: tuple[tuple[str, ...], ...], initial_depth_valid: bool, absolute_tolerance_jobs: float = 1e-12, relative_tolerance: float = 1e-12) -> None",
+          "parameters": [
+            {
+              "name": "passed",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "bool",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "first_violating_interval",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "int | None",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "balance_residuals",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "np.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "capacity_residuals",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "np.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "removal_residuals",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "np.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "unused_residuals",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "np.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "violations",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "tuple[tuple[str, ...], ...]",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "initial_depth_valid",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "bool",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "absolute_tolerance_jobs",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": "1e-12",
+              "required": false
+            },
+            {
+              "name": "relative_tolerance",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": "1e-12",
+              "required": false
+            }
+          ],
+          "return_annotation": "None",
+          "implementation": "../queueing/validation.py",
+          "category": "queue_evaluation",
+          "summary": "Scalar fluid conservation residuals and violations.",
+          "constraints": "Inspect passed and first violating interval; not a job-lifecycle audit.",
+          "examples": [
+            "../examples/queue_evaluation.py"
+          ]
+        },
+        "Diagnostic": {
+          "kind": "dataclass",
+          "signature": "(status: DiagnosticStatus, timestamp_seconds: float | None = None, elapsed_seconds: float | None = None, reason: str | None = None) -> None",
+          "parameters": [
+            {
+              "name": "status",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "DiagnosticStatus",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "timestamp_seconds",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float | None",
+              "default": "None",
+              "required": false
+            },
+            {
+              "name": "elapsed_seconds",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float | None",
+              "default": "None",
+              "required": false
+            },
+            {
+              "name": "reason",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "str | None",
+              "default": "None",
+              "required": false
+            }
+          ],
+          "return_annotation": "None",
+          "implementation": "../queueing/validation.py",
+          "category": "queue_evaluation",
+          "summary": "Recovery or divergence diagnostic with status and optional time.",
+          "constraints": "Undefined or unreached events must not be treated as zero time.",
+          "examples": [
+            "../examples/queue_evaluation.py"
+          ]
+        },
+        "DiagnosticStatus": {
+          "kind": "enum",
+          "enum_values": {
+            "CONFIRMED": "CONFIRMED",
+            "NOT_REACHED": "NOT_REACHED",
+            "NOT_DEMONSTRATED": "NOT_DEMONSTRATED",
+            "NOT_APPLICABLE": "NOT_APPLICABLE"
+          },
+          "signature": null,
+          "parameters": null,
+          "return_annotation": null,
+          "implementation": "../queueing/validation.py",
+          "category": "queue_evaluation",
+          "summary": "Status of a recovery or divergence diagnostic.",
+          "constraints": "Consult status before interpreting optional timestamps.",
+          "examples": [
+            "../examples/queue_evaluation.py"
+          ]
+        },
+        "Eligibility": {
+          "kind": "dataclass",
+          "signature": "(eligible: bool | None, reason_codes: tuple[ReasonCode, ...], evidence_reference: str, failing_time_seconds: float | None = None) -> None",
+          "parameters": [
+            {
+              "name": "eligible",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "bool | None",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "reason_codes",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "tuple[ReasonCode, ...]",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "evidence_reference",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "str",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "failing_time_seconds",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float | None",
+              "default": "None",
+              "required": false
+            }
+          ],
+          "return_annotation": "None",
+          "implementation": "../queueing/validation.py",
+          "category": "queue_evaluation",
+          "summary": "Supplied evaluation eligibility decision and supporting evidence.",
+          "constraints": "Flags and references are caller-declared evidence, not automatic empirical proof.",
+          "examples": [
+            "../examples/queue_evaluation.py"
+          ]
+        },
+        "EvaluationPlan": {
+          "kind": "dataclass",
+          "signature": "(t0_seconds: float, dt_seconds: float, forecast_steps: int, scale: TrainingScale, arrival_kind: ArrivalKind, schedule_id: str, protocol_id: str, recovery: RecoverySpec | None = None, relative_divergence_threshold: float = 0.2) -> None",
+          "parameters": [
+            {
+              "name": "t0_seconds",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "dt_seconds",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "forecast_steps",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "int",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "scale",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "TrainingScale",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "arrival_kind",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "ArrivalKind",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "schedule_id",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "str",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "protocol_id",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "str",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "recovery",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "RecoverySpec | None",
+              "default": "None",
+              "required": false
+            },
+            {
+              "name": "relative_divergence_threshold",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": "0.2",
+              "required": false
+            }
+          ],
+          "return_annotation": "None",
+          "implementation": "../queueing/validation.py",
+          "category": "queue_evaluation",
+          "summary": "Frozen uniform scoring grid and protocol with training-derived scale.",
+          "constraints": "Positive step size; initialization sample excluded from metrics, schedule and provenance must align.",
+          "examples": [
+            "../examples/queue_evaluation.py"
+          ]
+        },
+        "EvaluationResult": {
+          "kind": "dataclass",
+          "signature": "(identity: RunIdentity, plan: EvaluationPlan, status: EvaluationStatus, reason_codes: tuple[ReasonCode, ...], details: tuple[str, ...], prediction_failed: bool = False, failing_time_seconds: float | None = None, metrics: QueueMetrics | None = None) -> None",
+          "parameters": [
+            {
+              "name": "identity",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "RunIdentity",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "plan",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "EvaluationPlan",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "status",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "EvaluationStatus",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "reason_codes",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "tuple[ReasonCode, ...]",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "details",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "tuple[str, ...]",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "prediction_failed",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "bool",
+              "default": "False",
+              "required": false
+            },
+            {
+              "name": "failing_time_seconds",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float | None",
+              "default": "None",
+              "required": false
+            },
+            {
+              "name": "metrics",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "QueueMetrics | None",
+              "default": "None",
+              "required": false
+            }
+          ],
+          "return_annotation": "None",
+          "implementation": "../queueing/validation.py",
+          "category": "queue_evaluation",
+          "summary": "Outcome of attempted held-out evaluation, reasons and optional metrics.",
+          "constraints": "Invalid/ineligible/failed outcomes can have no metrics; inspect status rather than silently dropping runs.",
+          "examples": [
+            "../examples/queue_evaluation.py"
+          ]
+        },
+        "EvaluationStatus": {
+          "kind": "enum",
+          "enum_values": {
+            "SCORED": "SCORED",
+            "INELIGIBLE": "INELIGIBLE",
+            "PREDICTION_FAILED": "PREDICTION_FAILED",
+            "NOT_APPLICABLE": "NOT_APPLICABLE"
+          },
+          "signature": null,
+          "parameters": null,
+          "return_annotation": null,
+          "implementation": "../queueing/validation.py",
+          "category": "queue_evaluation",
+          "summary": "Classification of evaluation outcome.",
+          "constraints": "A non-scored outcome is not a successful prediction.",
+          "examples": [
+            "../examples/queue_evaluation.py"
+          ]
+        },
+        "PredictionFailure": {
+          "kind": "dataclass",
+          "signature": "(reason_code: ReasonCode, failing_time_seconds: float | None, detail: str) -> None",
+          "parameters": [
+            {
+              "name": "reason_code",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "ReasonCode",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "failing_time_seconds",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float | None",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "detail",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "str",
+              "default": null,
+              "required": true
+            }
+          ],
+          "return_annotation": "None",
+          "implementation": "../queueing/validation.py",
+          "category": "queue_evaluation",
+          "summary": "Explicit prediction failure reason, optional time and detail.",
+          "constraints": "Only supported prediction-failure reason codes are accepted; do not replace failures with scores.",
+          "examples": [
+            "../examples/queue_evaluation.py"
+          ]
+        },
+        "QueueMetrics": {
+          "kind": "dataclass",
+          "signature": "(mae: float, rmse: float, maximum_absolute_error: float, nrmse: float | None, normalization_reason: str | None, negative_prediction_count: int, observed_peak_jobs: float, predicted_peak_jobs: float, observed_peak_time_seconds: float, predicted_peak_time_seconds: float, peak_error_jobs: float, peak_time_error_seconds: float, observed_recovery: Diagnostic, predicted_recovery: Diagnostic, recovery_time_error_seconds: float | None, divergence: Diagnostic) -> None",
+          "parameters": [
+            {
+              "name": "mae",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "rmse",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "maximum_absolute_error",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "nrmse",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float | None",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "normalization_reason",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "str | None",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "negative_prediction_count",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "int",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "observed_peak_jobs",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "predicted_peak_jobs",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "observed_peak_time_seconds",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "predicted_peak_time_seconds",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "peak_error_jobs",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "peak_time_error_seconds",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "observed_recovery",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "Diagnostic",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "predicted_recovery",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "Diagnostic",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "recovery_time_error_seconds",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float | None",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "divergence",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "Diagnostic",
+              "default": null,
+              "required": true
+            }
+          ],
+          "return_annotation": "None",
+          "implementation": "../queueing/validation.py",
+          "category": "queue_evaluation",
+          "summary": "Error, peak, normalization, recovery and divergence measures.",
+          "constraints": "Errors exclude initialization; undefined normalization and recovery may be None; negative predictions are counted, not clipped.",
+          "examples": [
+            "../examples/queue_evaluation.py"
+          ]
+        },
+        "ReasonCode": {
+          "kind": "enum",
+          "enum_values": {
+            "APPLICATION_FAILURE": "APPLICATION_FAILURE",
+            "WORKLOAD_FAILURE": "WORKLOAD_FAILURE",
+            "TELEMETRY_FAILURE": "TELEMETRY_FAILURE",
+            "CLOCK_FAILURE": "CLOCK_FAILURE",
+            "INVALID_LIFECYCLE": "INVALID_LIFECYCLE",
+            "INCOMPLETE_HORIZON": "INCOMPLETE_HORIZON",
+            "UNASSESSED_ELIGIBILITY": "UNASSESSED_ELIGIBILITY",
+            "INELIGIBLE_EVIDENCE": "INELIGIBLE_EVIDENCE",
+            "INVALID_OBSERVATION": "INVALID_OBSERVATION",
+            "GRID_MISMATCH": "GRID_MISMATCH",
+            "PROVENANCE_MISMATCH": "PROVENANCE_MISMATCH",
+            "TRAINING_OVERLAP": "TRAINING_OVERLAP",
+            "PREDICTION_MISSING": "PREDICTION_MISSING",
+            "INVALID_PREDICTION": "INVALID_PREDICTION",
+            "NUMERICAL_FAILURE": "NUMERICAL_FAILURE",
+            "NO_FORECAST_SAMPLES": "NO_FORECAST_SAMPLES"
+          },
+          "signature": null,
+          "parameters": null,
+          "return_annotation": null,
+          "implementation": "../queueing/validation.py",
+          "category": "queue_evaluation",
+          "summary": "Machine-readable evaluation reason codes.",
+          "constraints": "Retain reason codes when reporting failures or ineligibility.",
+          "examples": [
+            "../examples/queue_evaluation.py"
+          ]
+        },
+        "RecoverySpec": {
+          "kind": "dataclass",
+          "signature": "(transition_end_seconds: float, baseline_jobs: float, tolerance_jobs: float, stabilization_seconds: float) -> None",
+          "parameters": [
+            {
+              "name": "transition_end_seconds",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "baseline_jobs",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "tolerance_jobs",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "stabilization_seconds",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            }
+          ],
+          "return_annotation": "None",
+          "implementation": "../queueing/validation.py",
+          "category": "queue_evaluation",
+          "summary": "Predeclared recovery threshold and stabilization interval.",
+          "constraints": "Transition must lie within the evaluation horizon; baseline, tolerance and stabilization are nonnegative.",
+          "examples": [
+            "../examples/queue_evaluation.py"
+          ]
+        },
+        "TrainingScale": {
+          "kind": "dataclass",
+          "signature": "(mean_jobs: float, population_sd_jobs: float, tolerance_jobs: float, run_identities: tuple[RunIdentity, ...], observation_counts: tuple[int, ...], time_intervals: tuple[tuple[float, float], ...], preprocessing_id: str, source_references: tuple[str, ...], schema_version: str = 'run-balanced-population-v1') -> None",
+          "parameters": [
+            {
+              "name": "mean_jobs",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "population_sd_jobs",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "tolerance_jobs",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "run_identities",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "tuple[RunIdentity, ...]",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "observation_counts",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "tuple[int, ...]",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "time_intervals",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "tuple[tuple[float, float], ...]",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "preprocessing_id",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "str",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "source_references",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "tuple[str, ...]",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "schema_version",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "str",
+              "default": "'run-balanced-population-v1'",
+              "required": false
+            }
+          ],
+          "return_annotation": "None",
+          "implementation": "../queueing/validation.py",
+          "category": "queue_evaluation",
+          "summary": "Frozen run-balanced population mean, SD and training provenance.",
+          "constraints": "Scale is defined only above tolerance; do not fit on held-out trajectories.",
+          "examples": [
+            "../examples/queue_evaluation.py"
+          ]
+        },
+        "TrainingSeries": {
+          "kind": "dataclass",
+          "signature": "(identity: RunIdentity, time_seconds: ArrayLike, queue_depth: ArrayLike, preprocessing_id: str, source_reference: str, eligible: bool) -> None",
+          "parameters": [
+            {
+              "name": "identity",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "RunIdentity",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "time_seconds",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "ArrayLike",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "queue_depth",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "ArrayLike",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "preprocessing_id",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "str",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "source_reference",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "str",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "eligible",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "bool",
+              "default": null,
+              "required": true
+            }
+          ],
+          "return_annotation": "None",
+          "implementation": "../queueing/validation.py",
+          "category": "queue_evaluation",
+          "summary": "One eligible training waiting-depth series and preprocessing provenance.",
+          "constraints": "Finite nonnegative depths and aligned increasing times; use identical preprocessing across cohort.",
+          "examples": [
+            "../examples/queue_evaluation.py"
+          ]
+        },
+        "Trajectory": {
+          "kind": "dataclass",
+          "signature": "(identity: RunIdentity, time_seconds: ArrayLike | None, queue_depth: ArrayLike | None, model_id: str | None = None, arrival_kind: ArrivalKind | None = None, schedule_id: str | None = None, evidence_reference: str | None = None, state_label: str = 'WAITING_DEPTH') -> None",
+          "parameters": [
+            {
+              "name": "identity",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "RunIdentity",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "time_seconds",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "ArrayLike | None",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "queue_depth",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "ArrayLike | None",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "model_id",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "str | None",
+              "default": "None",
+              "required": false
+            },
+            {
+              "name": "arrival_kind",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "ArrivalKind | None",
+              "default": "None",
+              "required": false
+            },
+            {
+              "name": "schedule_id",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "str | None",
+              "default": "None",
+              "required": false
+            },
+            {
+              "name": "evidence_reference",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "str | None",
+              "default": "None",
+              "required": false
+            },
+            {
+              "name": "state_label",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "str",
+              "default": "'WAITING_DEPTH'",
+              "required": false
+            }
+          ],
+          "return_annotation": "None",
+          "implementation": "../queueing/validation.py",
+          "category": "queue_evaluation",
+          "summary": "Observed or predicted waiting-depth samples and provenance.",
+          "constraints": "Invalid input is captured for classification; negative comparator predictions are retained, not projected away.",
+          "examples": [
+            "../examples/queue_evaluation.py"
+          ]
+        },
+        "audit_fluid_conservation": {
+          "kind": "function",
+          "signature": "(time: ArrayLike, arrival_rates: ArrayLike, service_capacity: float, queue_depth: ArrayLike, removals: ArrayLike, unused_capacity: ArrayLike) -> ConservationAudit",
+          "parameters": [
+            {
+              "name": "time",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "ArrayLike",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "arrival_rates",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "ArrayLike",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "service_capacity",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "queue_depth",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "ArrayLike",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "removals",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "ArrayLike",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "unused_capacity",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "ArrayLike",
+              "default": null,
+              "required": true
+            }
+          ],
+          "return_annotation": "ConservationAudit",
+          "implementation": "../queueing/validation.py",
+          "category": "queue_evaluation",
+          "summary": "Independently check scalar flow balance, available work, work conservation and unused capacity.",
+          "constraints": "Supply aligned interval removals and unused capacity in jobs and constant capacity in jobs/second; invalid shapes raise; violations return failed audit.",
+          "examples": [
+            "../examples/queue_evaluation.py"
+          ]
+        },
+        "evaluate_queue_trajectory": {
+          "kind": "function",
+          "signature": "(plan: EvaluationPlan, observed: Trajectory, predicted: Trajectory | None, *, eligibility: Eligibility, model_capacity: Capacity | None = None, model_training_cohort: Sequence[RunIdentity], prediction_failure: PredictionFailure | None = None) -> EvaluationResult",
+          "parameters": [
+            {
+              "name": "plan",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "EvaluationPlan",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "observed",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "Trajectory",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "predicted",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "Trajectory | None",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "eligibility",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "Eligibility",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "model_capacity",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "Capacity | None",
+              "default": "None",
+              "required": false
+            },
+            {
+              "name": "model_training_cohort",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "Sequence[RunIdentity]",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "prediction_failure",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "PredictionFailure | None",
+              "default": "None",
+              "required": false
+            }
+          ],
+          "return_annotation": "EvaluationResult",
+          "implementation": "../queueing/validation.py",
+          "category": "queue_evaluation",
+          "summary": "Score a held-out trajectory against a frozen evaluation plan.",
+          "constraints": "Require matching grid, schedule and eligible disjoint run/workload evidence; initialize comparisons consistently (the evaluator excludes initialization from metrics but does not enforce equal initial depths). Inspect status and missing metrics.",
+          "examples": [
+            "../examples/queue_evaluation.py"
+          ]
+        },
+        "fit_training_scale": {
+          "kind": "function",
+          "signature": "(runs: Sequence[TrainingSeries], *, fit_cohort: Sequence[RunIdentity], tolerance_jobs: float = 1e-12) -> TrainingScale",
+          "parameters": [
+            {
+              "name": "runs",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "Sequence[TrainingSeries]",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "fit_cohort",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "Sequence[RunIdentity]",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "tolerance_jobs",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "float",
+              "default": "1e-12",
+              "required": false
+            }
+          ],
+          "return_annotation": "TrainingScale",
+          "implementation": "../queueing/validation.py",
+          "category": "queue_evaluation",
+          "summary": "Compute run-balanced population SD from declared training series.",
+          "constraints": "Each run receives equal weight; require matching cohort and eligible common preprocessing, scale below tolerance is undefined.",
+          "examples": [
+            "../examples/queue_evaluation.py"
+          ]
+        },
+        "NetworkForecastResult": {
+          "kind": "dataclass",
+          "signature": "(time_seconds: numpy.ndarray, queue_depth: numpy.ndarray, routing_matrix: numpy.ndarray, external_arrival_rates: numpy.ndarray, capacity_rates: numpy.ndarray, interval_external_arrivals: numpy.ndarray, interval_capacity: numpy.ndarray, interval_routed_arrivals: numpy.ndarray, interval_removal: numpy.ndarray, interval_exits: numpy.ndarray, interval_unused: numpy.ndarray, roundoff_adjustments: numpy.ndarray, capacity_spec: tuple, arrival_kind: sdmodeler.queueing.reflected.ArrivalKind, schedule_id: str, solver_method: str = 'active-set-v1') -> None",
+          "parameters": [
+            {
+              "name": "time_seconds",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "numpy.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "queue_depth",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "numpy.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "routing_matrix",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "numpy.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "external_arrival_rates",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "numpy.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "capacity_rates",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "numpy.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "interval_external_arrivals",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "numpy.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "interval_capacity",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "numpy.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "interval_routed_arrivals",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "numpy.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "interval_removal",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "numpy.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "interval_exits",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "numpy.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "interval_unused",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "numpy.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "roundoff_adjustments",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "numpy.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "capacity_spec",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "tuple",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "arrival_kind",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "sdmodeler.queueing.reflected.ArrivalKind",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "schedule_id",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "str",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "solver_method",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "str",
+              "default": "'active-set-v1'",
+              "required": false
+            }
+          ],
+          "return_annotation": "None",
+          "implementation": "../queueing/network.py",
+          "category": "reflected_network",
+          "summary": "Frozen network forecast, routing, capacity provenance and interval flows.",
+          "constraints": "State arrays are time by station; rates/flows are interval by station; waiting depth only.",
+          "examples": [
+            "../examples/queue_network.py"
+          ]
+        },
+        "simulate_reflected_network": {
+          "kind": "function",
+          "signature": "(time, external_arrival_rates, service_capacities, routing_matrix, initial_queues, *, arrival_kind: sdmodeler.queueing.reflected.ArrivalKind, schedule_id: str) -> sdmodeler.queueing.network.NetworkForecastResult",
+          "parameters": [
+            {
+              "name": "time",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": null,
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "external_arrival_rates",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": null,
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "service_capacities",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": null,
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "routing_matrix",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": null,
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "initial_queues",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": null,
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "arrival_kind",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "sdmodeler.queueing.reflected.ArrivalKind",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "schedule_id",
+              "kind": "KEYWORD_ONLY",
+              "annotation": "str",
+              "default": null,
+              "required": true
+            }
+          ],
+          "return_annotation": "sdmodeler.queueing.network.NetworkForecastResult",
+          "implementation": "../queueing/network.py",
+          "category": "reflected_network",
+          "summary": "Solve coupled deterministic reflected fluid queues with routing and feedback.",
+          "constraints": "External rates shape (intervals, stations); capacities vector or interval matrix; initial queues vector; static nonnegative row-origin square substochastic routing with exit reachable from every station. Half-open controls; zero transit delay, no FIFO lifecycle. Numerical certification errors are surfaced.",
+          "examples": [
+            "../examples/queue_network.py"
+          ]
+        },
+        "NetworkNumericalError": {
+          "kind": "exception",
+          "signature": null,
+          "parameters": null,
+          "return_annotation": null,
+          "base_classes": [
+            "ArithmeticError"
+          ],
+          "implementation": "../queueing/_network_solver.py",
+          "category": "reflected_network",
+          "summary": "Arithmetic error when network solver cannot certify a result.",
+          "constraints": "Do not silently clip, retry with fabricated controls or report an uncertified forecast.",
+          "examples": [
+            "../examples/queue_network.py"
+          ]
+        },
+        "NetworkConservationAudit": {
+          "kind": "dataclass",
+          "signature": "(passed: bool, first_violating_interval: int | None, first_violating_node: int | None, balance_residuals: numpy.ndarray, capacity_residuals: numpy.ndarray, removal_residuals: numpy.ndarray, unused_residuals: numpy.ndarray, routed_residuals: numpy.ndarray, exit_residuals: numpy.ndarray, network_balance_residuals: numpy.ndarray, cumulative_balance_residual: float, violations: tuple, initial_depth_valid: bool, absolute_tolerance_jobs: float = 1e-12, relative_tolerance: float = 1e-12) -> None",
+          "parameters": [
+            {
+              "name": "passed",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "bool",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "first_violating_interval",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "int | None",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "first_violating_node",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "int | None",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "balance_residuals",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "numpy.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "capacity_residuals",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "numpy.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "removal_residuals",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "numpy.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "unused_residuals",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "numpy.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "routed_residuals",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "numpy.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "exit_residuals",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "numpy.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "network_balance_residuals",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "numpy.ndarray",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "cumulative_balance_residual",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "violations",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "tuple",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "initial_depth_valid",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "bool",
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "absolute_tolerance_jobs",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": "1e-12",
+              "required": false
+            },
+            {
+              "name": "relative_tolerance",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": "float",
+              "default": "1e-12",
+              "required": false
+            }
+          ],
+          "return_annotation": "None",
+          "implementation": "../queueing/network_validation.py",
+          "category": "reflected_network",
+          "summary": "Network conservation residuals and interval violation indicators.",
+          "constraints": "Inspect passed and residuals; accounting check is not independent empirical validation.",
+          "examples": [
+            "../examples/queue_network.py"
+          ]
+        },
+        "audit_network_conservation": {
+          "kind": "function",
+          "signature": "(time, external_arrival_rates, service_capacities, routing_matrix, queue_depth, removals, unused_capacity, routed_arrivals, exits) -> sdmodeler.queueing.network_validation.NetworkConservationAudit",
+          "parameters": [
+            {
+              "name": "time",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": null,
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "external_arrival_rates",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": null,
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "service_capacities",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": null,
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "routing_matrix",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": null,
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "queue_depth",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": null,
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "removals",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": null,
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "unused_capacity",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": null,
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "routed_arrivals",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": null,
+              "default": null,
+              "required": true
+            },
+            {
+              "name": "exits",
+              "kind": "POSITIONAL_OR_KEYWORD",
+              "annotation": null,
+              "default": null,
+              "required": true
+            }
+          ],
+          "return_annotation": "sdmodeler.queueing.network_validation.NetworkConservationAudit",
+          "implementation": "../queueing/network_validation.py",
+          "category": "reflected_network",
+          "summary": "Check local and global network flow conservation and routing.",
+          "constraints": "Provide original controls and independently supplied, aligned depth/flow arrays; use network routing and capacity conventions. Violations return failed audit; malformed inputs raise.",
+          "examples": [
+            "../examples/queue_network.py"
+          ]
+        }
+      }
     }
   ],
   "scope": "Version 0.3.0 API; network exports are not present in 0.2.0. Verify installed version and publication status separately."
