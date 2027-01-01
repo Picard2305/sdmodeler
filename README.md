@@ -246,6 +246,10 @@ See the [release workflow](.github/workflows/release.yml) and
 
 ## Documentation and support
 
+- [AI-assisted usage guide](docs/agent-guide.md): public API selection, configuration schema and scientific contracts.
+- [Machine-readable public API index](docs/public-api.json) and [LLM documentation index](llms.txt).
+- [Runnable queue forecast example](examples/queue_forecast.py).
+- [Repository agent instructions](AGENTS.md).
 - [Public Python API](#public-python-api)
 - [Queueing assumptions and API](#queueing-assumptions-and-api)
 - [Release history](CHANGELOG.md)

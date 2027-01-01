@@ -1,0 +1,39 @@
+# sdmodeler
+
+> Alpha scientific Python library for software telemetry system identification, numerical differentiation, forward simulation, deterministic reflected fluid queue forecasting, service-capacity estimation and trajectory validation.
+
+Package: sdmodeler on PyPI. Python >=3.13. Apache-2.0. Documented release: 0.2.0.
+Install: python -m pip install sdmodeler==0.2.0
+
+The general API is exported by sdmodeler; queueing-specific functions and records
+are exported by sdmodeler.queueing. The queueing model approximates waiting depth
+given known arrivals, not exact FIFO or unknown demand. Independent held-out
+empirical validation of the released queueing implementation remains unverified.
+Use the API and documentation for the installed version, not assumptions from
+other libraries.
+
+## Start here
+
+- [README](https://github.com/Picard2305/sdmodeler/blob/main/README.md): purpose, installation, quickstart, API and limitations.
+- [Agent guide](https://github.com/Picard2305/sdmodeler/blob/main/docs/agent-guide.md): task-to-API mapping, argument conventions, config schema and verification.
+- [Public API index (JSON)](https://raw.githubusercontent.com/Picard2305/sdmodeler/main/docs/public-api.json): machine-readable module exports.
+- [Queue forecast example](https://github.com/Picard2305/sdmodeler/blob/main/examples/queue_forecast.py): runnable offline synthetic example.
+- [Repository agent instructions](https://github.com/Picard2305/sdmodeler/blob/main/AGENTS.md): contribution and scientific verification constraints.
+
+## Authoritative source and releases
+
+- [PyPI](https://pypi.org/project/sdmodeler/): installation and package releases.
+- [General API exports](https://github.com/Picard2305/sdmodeler/blob/main/__init__.py): actual public names.
+- [Queueing API exports](https://github.com/Picard2305/sdmodeler/blob/main/queueing/__init__.py): queueing public names.
+- [Configuration model](https://github.com/Picard2305/sdmodeler/blob/main/config.py): schema, validators and readiness checks.
+- [Releases](https://github.com/Picard2305/sdmodeler/releases): version-specific source and verification notes.
+- [Citation metadata](https://github.com/Picard2305/sdmodeler/blob/main/CITATION.cff): software citation.
+- [Changelog](https://github.com/Picard2305/sdmodeler/blob/main/CHANGELOG.md): version changes and known limitations.
+
+## Optional
+
+- [Tests](https://github.com/Picard2305/sdmodeler/tree/main/tests): executable behavioral contracts.
+- [Issues](https://github.com/Picard2305/sdmodeler/issues): reports and feature requests.
+
+This index is a discovery aid, not a guarantee of search indexing or automatic
+availability in any AI assistant.
