@@ -1,12 +1,22 @@
 # Changelog
 
-## [Unreleased]
+## [0.3.0]
+
+### Added
 
 - Add deterministic open reflected fluid networks, static routing and feedback,
   per-node time-dependent capacity, immutable forecasts and independent network audits.
 - Add analytical, continuous-event reference, convergence and packaging tests.
-- Network predictions remain unvalidated on held-out real software telemetry.
-  No new production release or change to the legacy scalar API.
+- Version-aware release workflow with explicit version confirmation for production publication.
+
+### Verification and limitations
+- Network implementation passed 118 installed-wheel tests with no skips on
+  Linux and Windows, Python 3.13 and 3.14 ([network verification run](https://github.com/Picard2305/sdmodeler/actions/runs/53081295580)).
+- Alpha research software: network predictions remain unvalidated on held-out
+  real software telemetry. Large dense-network performance is unbenchmarked.
+- Existing scalar and general-model APIs are unchanged.
+- Publication status is recorded by the GitHub release and PyPI; the version
+  heading alone does not indicate publication.
 
 ## [0.2.0] - 2026-12-30
 

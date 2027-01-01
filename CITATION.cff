@@ -5,13 +5,15 @@ title: "sdmodeler"
 authors:
   - family-names: Felkins
     given-names: Joseph
-version: "0.2.0"
+version: "0.3.0"
 license: Apache-2.0
 repository-code: "https://github.com/Picard2305/sdmodeler"
-abstract: "A Python workflow for sparse system identification, numerical differentiation, simulation, deterministic reflected fluid queue forecasting, and validation of software telemetry models."
+abstract: "A Python workflow for sparse system identification, numerical differentiation, simulation, deterministic reflected fluid queue and open queueing network forecasting, and validation of software telemetry models."
 keywords:
   - system identification
   - dynamical systems
   - SINDy
   - software telemetry
   - scientific computing
+  - queueing networks
+  - fluid models

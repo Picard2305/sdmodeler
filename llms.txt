@@ -2,8 +2,8 @@
 
 > Alpha scientific Python library for software telemetry system identification, numerical differentiation, forward simulation, deterministic reflected fluid queue forecasting, service-capacity estimation and trajectory validation.
 
-Package: sdmodeler on PyPI. Python >=3.13. Apache-2.0. Documented release: 0.2.0.
-Install: python -m pip install sdmodeler==0.2.0
+Package: sdmodeler on PyPI. Python >=3.13. Apache-2.0. Documented version: 0.3.0. Check PyPI for publication status.
+Install after publication: python -m pip install sdmodeler==0.3.0 (before publication: install from checkout).
 
 The general API is exported by sdmodeler; queueing-specific functions and records
 are exported by sdmodeler.queueing. The queueing model approximates waiting depth
@@ -20,11 +20,11 @@ other libraries.
 - [Queue forecast example](https://github.com/Picard2305/sdmodeler/blob/main/examples/queue_forecast.py): runnable offline synthetic example.
 - [Repository agent instructions](https://github.com/Picard2305/sdmodeler/blob/main/AGENTS.md): contribution and scientific verification constraints.
 
-## Unreleased development checkout
+## Network API (0.3.0)
 
 - Network API: simulate_reflected_network and audit_network_conservation (sdmodeler.queueing).
 - See docs/queueing_network_functional_specification.md, docs/queueing_network_technical_specification.md, docs/requirements_traceability.md and examples/queue_network.py.
-- Do not assume these network exports exist in PyPI 0.2.0. The model is instantaneous open fluid routing, not exact job lifecycles.
+- Network exports were introduced in 0.3.0; they do not exist in 0.2.0. The model is instantaneous open fluid routing, not exact job lifecycles.
 
 ## Authoritative source and releases
 

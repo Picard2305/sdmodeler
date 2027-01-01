@@ -1,6 +1,6 @@
-"""Offline synthetic fluid waiting-depth example for sdmodeler 0.2.0.
+"""Offline synthetic fluid waiting-depth example for sdmodeler 0.3.0.
 
-Install sdmodeler==0.2.0 before running. This is not empirical validation.
+Install the 0.3.0 checkout or published distribution before running. This is not empirical validation.
 """
 
 from sdmodeler.queueing import ArrivalKind, configured_capacity, simulate_reflected_queue

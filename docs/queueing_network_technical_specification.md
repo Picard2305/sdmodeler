@@ -1,6 +1,6 @@
 # Network technical specification
 
-Approved model; unreleased implementation.
+Approved model; implemented for version 0.3.0.
 
 ## 3. Technical specification
 

@@ -1,26 +1,42 @@
-name: Release sdmodeler 0.2.0
+name: Release sdmodeler
 
 on:
   push:
-    branches: [release/0.2.0]
+    branches: ['release/**']
+  pull_request:
+    paths:
+      - '.github/workflows/release.yml'
+      - 'scripts/release_checks.py'
+      - 'pyproject.toml'
+      - 'CITATION.cff'
+      - 'CHANGELOG.md'
+      - 'MANIFEST.in'
   workflow_dispatch:
     inputs:
       publish:
-        description: 'Publish verified 0.2.0 distributions to production PyPI and create GitHub release'
+        description: 'Publish verified distributions to production PyPI and create GitHub release'
         type: boolean
         default: false
+      confirm_version:
+        description: 'Exact package version; required for production publication'
+        type: string
+        required: false
+        default: ''
 
 permissions:
   contents: read
 
 concurrency:
-  group: sdmodeler-release-0.2.0
+  group: sdmodeler-release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      version: ${{ steps.metadata.outputs.version }}
+      artifact: ${{ steps.metadata.outputs.artifact }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,32 +44,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - name: Build source and wheel, validate release metadata
+      - name: Resolve release metadata and validate publication request
+        id: metadata
+        env:
+          PUBLISH_REQUESTED: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
+          CONFIRM_VERSION: ${{ inputs.confirm_version }}
+        run: python scripts/release_checks.py metadata
+      - name: Build source and wheel and validate metadata
         run: |
           python -m pip install build twine cffconvert
           python -m build
           python -m twine check --strict dist/*
           cffconvert --validate
-          python - <<'PY'
-          import hashlib, tarfile, tomllib, zipfile
-          from pathlib import Path
-          assert tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"] == "0.2.0"
-          paths = sorted(Path("dist").iterdir())
-          assert {p.name for p in paths} == {"sdmodeler-0.2.0.tar.gz", "sdmodeler-0.2.0-py3-none-any.whl"}
-          with zipfile.ZipFile(next(p for p in paths if p.suffix == ".whl")) as archive:
-              assert "sdmodeler/queueing/reflected.py" in archive.namelist()
-              assert "sdmodeler/queueing/capacity.py" in archive.namelist()
-              assert "sdmodeler/queueing/validation.py" in archive.namelist()
-          with tarfile.open(next(p for p in paths if p.suffix == ".gz")) as archive:
-              files = set(archive.getnames())
-              for name in ("CITATION.cff", "CHANGELOG.md", "LICENSE", "queueing/reflected.py"):
-                  assert f"sdmodeler-0.2.0/{name}" in files, name
-          for p in paths:
-              print(hashlib.sha256(p.read_bytes()).hexdigest(), p.name)
-          PY
+          python scripts/release_checks.py artifacts
       - uses: actions/upload-artifact@v4
         with:
-          name: sdmodeler-0.2.0-distributions
+          name: ${{ steps.metadata.outputs.artifact }}
           path: dist/
           if-no-files-found: error
 
@@ -75,73 +81,48 @@ jobs:
           python-version: ${{ matrix.python }}
       - uses: actions/download-artifact@v4
         with:
-          name: sdmodeler-0.2.0-distributions
+          name: ${{ needs.build.outputs.artifact }}
           path: dist/
-      - name: Verify actual release distributions
-        shell: bash
-        run: |
-          python - <<'PY'
-          import os, subprocess, sys, tempfile, venv
-          from pathlib import Path
-          from xml.etree import ElementTree
-          root = Path.cwd()
-          wheel = root / "dist/sdmodeler-0.2.0-py3-none-any.whl"
-          sdist = root / "dist/sdmodeler-0.2.0.tar.gz"
-          with tempfile.TemporaryDirectory(prefix="sdmodeler-release-") as directory:
-              base = Path(directory)
-              env = base / "venv"
-              venv.EnvBuilder(with_pip=True).create(env)
-              python = env / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
-              def run(*args, cwd=root, extra_env=None):
-                  subprocess.run([str(python), *map(str, args)], check=True, cwd=cwd, env=extra_env)
-              run("--version")
-              run("-m", "pip", "install", wheel, "pytest")
-              run("-m", "pip", "check")
-              run("-m", "pip", "list", "--format=freeze")
-              smoke = "from importlib.metadata import version; assert version('sdmodeler') == '0.2.0'; from sdmodeler.queueing import configured_capacity, simulate_reflected_queue, ArrivalKind; r=simulate_reflected_queue([0,1,3,3.5,5],[10,25,0,18],configured_capacity(18),arrival_kind=ArrivalKind.ADMITTED_SCHEDULE,schedule_id='release-smoke'); assert r.queue_depth.tolist()==[0,0,14,5,5]"
-              run("-c", smoke, cwd=base)
-              report = base / "results.xml"
-              run("-m", "pytest", "-q", "-rs", f"--junitxml={report}", extra_env={**os.environ, "SDMODELER_WHEEL_PYTHON": str(python)})
-              suites = ElementTree.parse(report).getroot().findall("testsuite")
-              assert sum(int(s.attrib["tests"]) for s in suites) >= 73
-              assert sum(int(s.attrib["skipped"]) for s in suites) == 0
-              print("Full wheel suite verified, zero skips.")
-              run("-m", "pip", "install", "--force-reinstall", "--no-deps", sdist)
-              run("-m", "pip", "check")
-              run("-c", smoke, cwd=base)
-              run("-m", "sdmodeler", "--help", cwd=base)
-              print("Source distribution install and smoke verified.")
-          PY
+      - name: Verify actual release distributions (nonpublishing)
+        run: python scripts/release_checks.py verify
 
   publish:
-    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main' && inputs.confirm_version == needs.build.outputs.version
     needs: [build, verify]
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/project/sdmodeler/0.2.0/
+      url: https://pypi.org/project/sdmodeler/${{ needs.build.outputs.version }}/
     permissions:
       id-token: write
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: sdmodeler-0.2.0-distributions
+          name: ${{ needs.build.outputs.artifact }}
           path: dist/
       - uses: pypa/gh-action-pypi-publish@release/v1
 
   github-release:
-    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
-    needs: publish
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main' && inputs.confirm_version == needs.build.outputs.version
+    needs: [build, publish]
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
       - uses: actions/download-artifact@v4
         with:
-          name: sdmodeler-0.2.0-distributions
+          name: ${{ needs.build.outputs.artifact }}
           path: dist/
       - name: Create versioned GitHub release after PyPI upload
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ needs.build.outputs.version }}
         run: |
-          gh release create v0.2.0 dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "sdmodeler 0.2.0" --notes "Alpha release adding deterministic reflected fluid queue forecasting, capacity estimation, training-only normalization, and trajectory/conservation validation. Final wheel tested on Linux and Windows (Python 3.13 and 3.14); source distribution install smoke verified. Historical replay, research-project integration, and independent empirical validation remain unverified. See CHANGELOG.md. Published to https://pypi.org/project/sdmodeler/0.2.0/."
+          python scripts/release_checks.py notes > release-notes.md
+          gh release create "v${RELEASE_VERSION}" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "sdmodeler ${RELEASE_VERSION}" --notes-file release-notes.md

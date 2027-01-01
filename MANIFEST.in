@@ -1,2 +1,8 @@
 include CITATION.cff
 include CHANGELOG.md
+include llms.txt
+include AGENTS.md
+recursive-include docs *.md *.json
+recursive-include examples *.py
+recursive-include tests *.py
+include scripts/release_checks.py
