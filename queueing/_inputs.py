@@ -83,3 +83,27 @@ def time_vector(values: ArrayLike, name: str = "time") -> np.ndarray:
             raise ValueError(f"{name} must be strictly increasing")
         checked(float(current) - float(previous), "elapsed interval")
     return time
+
+
+def immutable_ndarray(values) -> np.ndarray:
+    """Preserve shape with the same immutable byte-buffer contract as vectors."""
+    array = np.asarray(values, dtype=np.float64)
+    return immutable_array(array).reshape(array.shape)
+
+
+def matrix(values, name: str, shape: tuple[int, int], *, nonnegative_only=False) -> np.ndarray:
+    """Validate each number before float coercion; reject ragged/object arrays."""
+    if isinstance(values, np.ndarray):
+        if values.ndim != 2 or values.shape != shape:
+            raise ValueError(f"{name} must have shape {shape}")
+        if values.dtype.kind not in "iuf":
+            raise TypeError(f"{name} must contain real numbers")
+    elif not isinstance(values, (list, tuple)):
+        raise TypeError(f"{name} must be a sequence or two-dimensional array")
+    if len(values) != shape[0]:
+        raise ValueError(f"{name} must have shape {shape}")
+    rows = [vector(row, f"{name}[{i}]", nonnegative_only=nonnegative_only)
+            for i, row in enumerate(values)]
+    if any(len(row) != shape[1] for row in rows):
+        raise ValueError(f"{name} must have shape {shape}")
+    return immutable_ndarray(np.asarray(rows).reshape(shape))

@@ -65,8 +65,14 @@
         "Trajectory",
         "audit_fluid_conservation",
         "evaluate_queue_trajectory",
-        "fit_training_scale"
+        "fit_training_scale",
+        "NetworkForecastResult",
+        "simulate_reflected_network",
+        "NetworkNumericalError",
+        "NetworkConservationAudit",
+        "audit_network_conservation"
       ]
     }
-  ]
+  ],
+  "scope": "Development checkout; network exports are unreleased and are not in the published 0.2.0 distribution."
 }

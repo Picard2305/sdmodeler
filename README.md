@@ -83,6 +83,38 @@ This is a synthetic demonstration of the mathematical implementation, not
 evidence of forecast accuracy on production telemetry. See
 [queueing assumptions and API](#queueing-assumptions-and-api) for details.
 
+## Development checkout: reflected queueing networks (unreleased)
+
+The development branch adds a deterministic open, single-class fluid network
+model. This API is **not available in the published 0.2.0 distribution**.
+Install the checkout in an isolated environment with `python -m pip install .`
+and run [examples/queue_network.py](examples/queue_network.py).
+
+```python
+from sdmodeler.queueing import ArrivalKind, simulate_reflected_network
+
+r = simulate_reflected_network(
+    [0, 1, 2], [[20, 0], [20, 0]], [15, 10],
+    [[0, 1], [0, 0]], [0, 0],
+    arrival_kind=ArrivalKind.ADMITTED_SCHEDULE,
+    schedule_id="synthetic-tandem",
+)
+assert r.queue_depth.tolist() == [[0, 0], [5, 5], [10, 10]]
+```
+
+Rows of the routing matrix describe origins; the unassigned row fraction
+exits. The model supports tandem, branching, merging, and open feedback;
+closed communicating classes are rejected. Rates apply to half-open grid
+intervals. Capacity can be a constant per-node vector or interval-by-node
+schedule. The network routes fluid removals instantaneously, not physical
+service completions. No job identities, transit delays, FIFO times, stochastic
+execution, or empirical predictive accuracy are implied. Sampled peaks may
+miss intermediate peaks.
+
+See the [functional specification](docs/queueing_network_functional_specification.md),
+[technical specification](docs/queueing_network_technical_specification.md)
+and [requirements traceability](docs/requirements_traceability.md).
+
 ## What can sdmodeler do?
 
 | Capability | Use |

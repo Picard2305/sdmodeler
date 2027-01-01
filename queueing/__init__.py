@@ -14,6 +14,10 @@ from .validation import (
     evaluate_queue_trajectory, fit_training_scale,
 )
 
+from .network import NetworkForecastResult, simulate_reflected_network
+from ._network_solver import NetworkNumericalError
+from .network_validation import NetworkConservationAudit, audit_network_conservation
+
 __all__ = [
     "ArrayLike", "Capacity", "CapacityKind", "DurationSourceKind", "RunIdentity",
     "ServiceDurationRun", "configured_capacity", "estimate_service_capacity",
@@ -23,4 +27,6 @@ __all__ = [
     "PredictionFailure", "QueueMetrics", "ReasonCode", "RecoverySpec", "TrainingScale",
     "TrainingSeries", "Trajectory", "audit_fluid_conservation", "evaluate_queue_trajectory",
     "fit_training_scale",
+    "NetworkForecastResult", "simulate_reflected_network", "NetworkNumericalError",
+    "NetworkConservationAudit", "audit_network_conservation",
 ]
