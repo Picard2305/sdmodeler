@@ -34,26 +34,30 @@ Waiting depth is a fluid approximation, not a count of requests in service; remo
 
 The routing matrix is nonnegative and substochastic by row. Its missing row mass is the external exit fraction:
 
+**Equation (1) — Routing and exit fractions**
+
 ```math
 \begin{aligned}
 P_{ij} &\geq 0, \qquad \sum_{j=0}^{N-1}P_{ij}\leq 1,\\
 \mathbf{e} &= \mathbf{1}-P\mathbf{1}.
 \end{aligned}
-\tag{1}
 ```
 
 The open condition (every node reaches a positive exit) is equivalent in exact arithmetic to $`\rho(P)<1`$. Use reverse graph reachability from exit nodes for validation; avoid accepting a closed graph from a numerically inaccurate eigenvalue. Compute row sums carefully; reject represented sums exceeding one, including rounding-sensitive cases; document binary float interpretation and never silently normalize. Near-closed but valid networks can be ill-conditioned: fail explicitly if verification cannot certify numerical results.
 
 #### Governing dynamics
 
+**Equation (2) — Governing dynamics**
+
 ```math
 \frac{d\mathbf{q}}{dt}
 =\mathbf{a}+P^{\mathsf{T}}\mathbf{d}-\mathbf{d}
 =\mathbf{a}-(I-P^{\mathsf{T}})\mathbf{d}.
-\tag{2}
 ```
 
 Nonnegativity, capacity bounds and complementarity (almost everywhere):
+
+**Equation (3) — Nonnegativity and complementarity**
 
 ```math
 \begin{aligned}
@@ -61,10 +65,11 @@ Nonnegativity, capacity bounds and complementarity (almost everywhere):
 \mathbf{0}&\leq \mathbf{d}\leq \boldsymbol{\mu},\\
 q_i(\mu_i-d_i)&=0.
 \end{aligned}
-\tag{3}
 ```
 
 At an empty node, solve flows simultaneously; on a positive node, the removal rate equals capacity:
+
+**Equation (4) — Work-conserving service rates**
 
 ```math
 d_i(t)=
@@ -72,7 +77,6 @@ d_i(t)=
 \mu_i(t), & q_i(t)>0,\\
 \min\{\mu_i(t),\,a_i(t)+(P^{\mathsf{T}}\mathbf{d}(t))_i\}, & q_i(t)=0.
 \end{cases}
-\tag{4}
 ```
 
 This is work conservation, not scalar clipping applied independently to coupled ODEs.
@@ -81,13 +85,14 @@ This is work conservation, not scalar clipping applied independently to coupled 
 
 Let $`\mathbf{L}(t)=\int_0^t(\boldsymbol{\mu}(s)-\mathbf{d}(s))\,ds`$ be unused cumulative capacity. Then
 
+**Equation (5) — Oblique reflection**
+
 ```math
 \begin{aligned}
 \mathbf{q}(t)={}&\mathbf{q}(0)\\
 &+\int_0^t\bigl(\mathbf{a}(s)-(I-P^{\mathsf{T}})\boldsymbol{\mu}(s)\bigr)\,ds\\
 &+(I-P^{\mathsf{T}})\mathbf{L}(t).
 \end{aligned}
-\tag{5}
 ```
 
 Each $`L_i`$ is nondecreasing and increases only when $`q_i=0`$. This is oblique reflection, not independent coordinate reflection.
@@ -96,10 +101,11 @@ Each $`L_i`$ is nondecreasing and increases only when $`q_i=0`$. This is oblique
 
 Summing over nodes cancels internal routed flows:
 
+**Equation (6) — Network-wide conservation**
+
 ```math
 \sum_{i=0}^{N-1}q_i(t)-\sum_{i=0}^{N-1}q_i(0)
 =\int_0^t\left(\sum_{i=0}^{N-1}a_i(s)-\mathbf{e}^{\mathsf{T}}\mathbf{d}(s)\right)\,ds.
-\tag{6}
 ```
 
 A request-equivalent can visit a node repeatedly, so sum removals is not sum external exits. Positive backlog may grow indefinitely when overloaded; openness is not traffic stability.
@@ -108,12 +114,15 @@ A request-equivalent can visit a node repeatedly, so sum removals is not sum ext
 
 For each interval $`[t_k,t_{k+1})`$ of duration $`h>0`$, suppress the interval index on rates and gross flows. Let $`\mathbf{A}=h\mathbf{a}`$, $`\mathbf{C}=h\boldsymbol{\mu}`$, $`\mathbf{B}=\mathbf{q}_k+\mathbf{A}`$ and $`\mathbf{D}`$ be integrated removals. Define the componentwise fixed point:
 
+**Equation (7) — Conservative interval fixed point**
+
 ```math
 \mathbf{D}=\min\{\mathbf{C},\,\mathbf{B}+P^{\mathsf{T}}\mathbf{D}\}.
-\tag{7}
 ```
 
 The corresponding flows and next state are
+
+**Equation (8) — Interval flows and state update**
 
 ```math
 \begin{aligned}
@@ -122,10 +131,11 @@ The corresponding flows and next state are
 \mathbf{U}&=\mathbf{C}-\mathbf{D},\\
 \mathbf{q}_{k+1}&=\mathbf{q}_k+\mathbf{A}+\mathbf{R}-\mathbf{D}.
 \end{aligned}
-\tag{8}
 ```
 
 This enforces
+
+**Equation (9) — Interval feasibility and complementarity**
 
 ```math
 \begin{aligned}
@@ -134,7 +144,6 @@ This enforces
 \mathbf{q}_{k+1}&\geq\mathbf{0},\\
 (\mathbf{q}_{k+1})_i U_i&=0.
 \end{aligned}
-\tag{9}
 ```
 
 Capacity $`\mathbf{C}`$ neither banks nor carries forward. The min map has a unique fixed point: because $`\rho(P)<1`$, it is contractive in an appropriate weighted sup norm. $`P=0`$ reduces exactly to the existing scalar reflected step and all gross flow identities.
@@ -145,13 +154,14 @@ For piecewise constant inputs and instantaneous open routing, the interval balan
 
 Implemented algorithm: deterministic finite active-set solver per interval, plus scalar fast path. Start with $`\mathbf{D}=\mathbf{C}`$ and all capacity-constrained nodes $`S`$. Find nodes whose available mass $`\mathbf{B}+P^{\mathsf{T}}\mathbf{D}`$ is strictly less than $`\mathbf{C}`$; add those to underfed set $`V`$, remove them from $`S`$. With $`P_{SV}`$ denoting the submatrix of rows $`S`$ and columns $`V`$, solve
 
+**Equation (10) — Active-set linear system**
+
 ```math
 \begin{aligned}
 (I-P_{VV}^{\mathsf{T}})\mathbf{D}_V
 &=\mathbf{B}_V+P_{SV}^{\mathsf{T}}\mathbf{C}_S,\\
 \mathbf{D}_S&=\mathbf{C}_S.
 \end{aligned}
-\tag{10}
 ```
 
 Repeat until no new underfed nodes. Under exact arithmetic, the inverse on any subset is nonnegative, updates cannot increase $`\mathbf{D}`$, and underfed nodes remain underfed; there are at most $`N`$ additions (up to $`N`$ solves). Document inequalities, deterministic index order and tolerance handling. Verify the complementarity/fixed-point conditions independently on termination rather than relying on active-set membership alone.
@@ -170,6 +180,8 @@ Numerical policy:
 
 For every interval $`k`$ and station $`i`$, recompute $`\mathbf{A}=h\mathbf{a}`$ and $`\mathbf{C}=h\boldsymbol{\mu}`$; compare supplied routed arrivals and exits with implied $`P^{\mathsf{T}}\mathbf{D}`$ and $`\mathbf{e}\odot\mathbf{D}`$. Check nonnegative $`\mathbf{q}_k,\mathbf{q}_{k+1},\mathbf{D},\mathbf{U},\mathbf{R},\mathbf{X}`$ and
 
+**Equation (11) — Local audit equations**
+
 ```math
 \begin{aligned}
 \mathbf{D}&\leq\mathbf{C},\\
@@ -178,15 +190,15 @@ For every interval $`k`$ and station $`i`$, recompute $`\mathbf{A}=h\mathbf{a}`$
 \mathbf{q}_{k+1}-\mathbf{q}_k-\mathbf{A}-\mathbf{R}+\mathbf{D}&=\mathbf{0},\\
 \mathbf{D}-\min\{\mathbf{C},\,\mathbf{q}_k+\mathbf{A}+\mathbf{R}\}&=\mathbf{0}.
 \end{aligned}
-\tag{11}
 ```
 
 Use independently supplied flow arrays, not regenerated departures. Also check network-wide conservation on each interval:
 
+**Equation (12) — Network-wide interval audit**
+
 ```math
 \mathbf{1}^{\mathsf{T}}
 (\mathbf{q}_{k+1}-\mathbf{q}_k-\mathbf{A}+\mathbf{X})=0.
-\tag{12}
 ```
 
 Check full-horizon conservation with compensated sums and tolerance reflecting cumulative arithmetic; report residuals, not only Boolean. An all-zero network cannot generate internal or external mass, even with capacity and feedback. Audit rejects negative initial depth even at $`M=0`$.
