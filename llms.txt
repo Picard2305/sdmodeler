@@ -20,6 +20,12 @@ other libraries.
 - [Queue forecast example](https://github.com/Picard2305/sdmodeler/blob/main/examples/queue_forecast.py): runnable offline synthetic example.
 - [Repository agent instructions](https://github.com/Picard2305/sdmodeler/blob/main/AGENTS.md): contribution and scientific verification constraints.
 
+## Unreleased development checkout
+
+- Network API: simulate_reflected_network and audit_network_conservation (sdmodeler.queueing).
+- See docs/queueing_network_functional_specification.md, docs/queueing_network_technical_specification.md, docs/requirements_traceability.md and examples/queue_network.py.
+- Do not assume these network exports exist in PyPI 0.2.0. The model is instantaneous open fluid routing, not exact job lifecycles.
+
 ## Authoritative source and releases
 
 - [PyPI](https://pypi.org/project/sdmodeler/): installation and package releases.

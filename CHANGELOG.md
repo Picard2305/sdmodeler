@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+- Add deterministic open reflected fluid networks, static routing and feedback,
+  per-node time-dependent capacity, immutable forecasts and independent network audits.
+- Add analytical, continuous-event reference, convergence and packaging tests.
+- Network predictions remain unvalidated on held-out real software telemetry.
+  No new production release or change to the legacy scalar API.
+
 ## [0.2.0] - 2026-12-30
 
 ### Added

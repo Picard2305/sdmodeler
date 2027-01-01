@@ -41,9 +41,11 @@ directory. Use Python 3.13 or newer as declared by the package.
 
 ## Scientific contracts
 
-- The queueing API describes a deterministic single-station, constant-capacity,
+- The released 0.2.0 queueing API describes a deterministic single-station, constant-capacity,
   unlimited-buffer fluid approximation to *waiting depth* (job-equivalents).
-  It is not exact FIFO, stochastic or network-queue simulation.
+  The unreleased network API uses open, static fractional routing of instantaneous
+  fluid removals, not service completions. Neither model is exact FIFO or stochastic.
+  See the [network specification](docs/queueing_network_technical_specification.md).
 - Queue rate inputs are nonnegative and known for each half-open interval
   `[time[k], time[k+1])`. Keep arrival, admission, service start and completion
   distinct; do not reinterpret a configured schedule as measured admission.

@@ -1,6 +1,6 @@
 # AI-assisted usage guide
 
-This guide documents sdmodeler 0.2.0, an alpha Python library for mathematical
+This guide documents the released 0.2.0 contracts and clearly labeled unreleased network additions to sdmodeler, an alpha Python library for mathematical
 modeling of software telemetry. It is equally useful to human developers.
 Install the version under investigation rather than assuming the latest branch
 matches an installed distribution.
@@ -23,6 +23,8 @@ The release was verified on Linux and Windows with 3.13 and 3.14.
 | Validate candidate model against a segment | `sdmodeler.validate_model` | [validation.py](../validation.py) |
 | Print equations, select reliable candidates, serialize models | `format_equations`, `reliable_candidates`, `model_to_dict`, `model_from_dict`, `export_fit_results` from `sdmodeler` | [reporting.py](../reporting.py) |
 | Forecast fluid waiting queue depth for a known schedule | `sdmodeler.queueing.simulate_reflected_queue` | [reflected.py](../queueing/reflected.py) |
+| Forecast an open fluid network (unreleased checkout only) | `sdmodeler.queueing.simulate_reflected_network` | [network.py](../queueing/network.py) |
+| Audit independently supplied network flow arrays (unreleased) | `sdmodeler.queueing.audit_network_conservation` | [network_validation.py](../queueing/network_validation.py) |
 | Estimate or configure constant service capacity | `configured_capacity`, `estimate_service_capacity` from `sdmodeler.queueing` | [capacity.py](../queueing/capacity.py) |
 | Freeze training normalization and evaluate held-out trajectories | `fit_training_scale`, `evaluate_queue_trajectory` from `sdmodeler.queueing` | [queueing/validation.py](../queueing/validation.py) |
 | Check independent fluid removal and unused capacity | `sdmodeler.queueing.audit_fluid_conservation` | [queueing/validation.py](../queueing/validation.py) |
@@ -86,6 +88,10 @@ starts remove waiting jobs. Gross flows are in job-equivalents. See
 
 Measured and FIFO-inferred service duration evidence have distinct labels.
 Do not manufacture observations or treat a provenance label as proof.
+
+## Unreleased network API
+
+Use [the network example](../examples/queue_network.py), [functional specification](queueing_network_functional_specification.md) and [technical specification](queueing_network_technical_specification.md). The network uses row-origin static substochastic routing with an exit reachable from each station, immutable interval-by-node controls, and exact-rational certification of the coupled work-conserving solve. It preserves fluid waiting-depth semantics, not physical completion or transit timing. Do not infer release availability from checkout exports.
 
 ## General telemetry modeling
 

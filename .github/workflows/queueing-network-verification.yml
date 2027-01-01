@@ -1,0 +1,58 @@
+name: Queueing network verification
+on:
+  pull_request:
+  push:
+    branches: ['feature/reflected-queueing-networks']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.13', '3.14']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install build twine cffconvert
+      - run: python -m build
+      - run: python -m twine check --strict dist/*
+      - run: cffconvert --validate
+      - name: Verify fresh installed wheel and sdist (no publication)
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os, subprocess, sys, tempfile, venv, zipfile
+          from pathlib import Path
+          from xml.etree import ElementTree
+          root = Path.cwd()
+          wheel, = (root/'dist').glob('*.whl')
+          sdist, = (root/'dist').glob('*.tar.gz')
+          with zipfile.ZipFile(wheel) as z:
+              for name in ('network.py','routing.py','_network_solver.py','network_validation.py'):
+                  assert 'sdmodeler/queueing/'+name in z.namelist()
+          with tempfile.TemporaryDirectory() as tmp:
+              dest=Path(tmp)
+              venv.EnvBuilder(with_pip=True).create(dest/'env')
+              python=dest/'env'/('Scripts/python.exe' if os.name=='nt' else 'bin/python')
+              def run(*args, cwd=root, env=None):
+                  subprocess.run([str(python),*map(str,args)],cwd=cwd,env=env,check=True)
+              run('-m','pip','install',wheel,'pytest')
+              run('-m','pip','check')
+              report=dest/'report.xml'
+              run('-m','pytest','-q','-rs',f'--junitxml={report}',env={**os.environ,'SDMODELER_WHEEL_PYTHON':str(python)})
+              suites=ElementTree.parse(report).getroot().findall('testsuite')
+              assert sum(int(s.attrib['tests']) for s in suites)>=118
+              assert sum(int(s.attrib['skipped']) for s in suites)==0
+              run('-m','pip','install','--force-reinstall','--no-deps',sdist)
+              run('-m','pip','check')
+              run(root/'examples/queue_network.py',cwd=dest)
+          PY
